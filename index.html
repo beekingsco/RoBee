@@ -14,7 +14,8 @@
             align-items: center;
             justify-content: flex-start;
             height: 100vh;
-            background-color: #121212;
+            background-color: #121212; /* Dark gray background */
+            color: #f4f4f4; /* Light text for contrast */
         }
         header {
             background-color: #1e1e1e;
@@ -27,20 +28,66 @@
             max-height: 80px;
         }
         main {
-            background-color: #2A2A2A; /* A medium-dark gray */
-            color: #ffffff; /* White text */
             padding: 20px;
             text-align: center;
         }
+        .trailer-list {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .trailer {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .hive-status {
+            margin-left: 20px;
+        }
+        .dot {
+            height: 15px;
+            width: 15px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 3px;
+        }
+        .green { background-color: green; }
+        .yellow { background-color: yellow; }
+        .red { background-color: red; }
     </style>
 </head>
 <body>
     <header>
-        <img src="https://images.clickfunnels.com/cdn-cgi/image/fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JngmDj/image/19649180/file/12b75c906f487d2b630c4aa1798d3970.png" alt="RoBee Logo">
+        <img src="your-logo-url-here.png" alt="RoBee Logo">
     </header>
     <main>
         <h1>Welcome to RoBee</h1>
         <p>This is your app interface. We'll add more here soon!</p>
+        
+        <div class="trailer-list">
+            <div class="trailer">
+                <span>Trailer 1 (ABC123)</span>
+                <div class="hive-status">
+                    <span class="dot green"></span>
+                    <span class="dot green"></span>
+                    <span class="dot green"></span>
+                    <span class="dot green"></span>
+                    <span class="dot green"></span>
+                    <span class="dot green"></span>
+                </div>
+            </div>
+            <div class="trailer">
+                <span>Trailer 2 (XYZ789)</span>
+                <div class="hive-status">
+                    <span class="dot green"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="dot green"></span>
+                    <span class="dot green"></span>
+                    <span class="dot green"></span>
+                </div>
+            </div>
+            <!-- Add more trailers as needed -->
+        </div>
     </main>
 </body>
 </html>
