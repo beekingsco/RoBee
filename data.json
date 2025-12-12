@@ -1,0 +1,24 @@
+{
+  "trailers": {
+    "TRLR-01": {
+      "name": "Trailer 1",
+      "code": "ABC123XYZ987",
+      "hives": [
+        { "hive": 1, "side": "left",  "health": "green" },
+        { "hive": 2, "side": "right", "health": "green" },
+        { "hive": 3, "side": "left",  "health": "yellow" },
+        { "hive": 4, "side": "right", "health": "green" },
+        { "hive": 5, "side": "left",  "health": "red" },
+        { "hive": 6, "side": "right", "health": "green" }
+      },
+      "frames": {
+        "1": [
+          { "type": "empty",   "issue": "ok",    "queen": false },
+          { "type": "partial", "issue": "ok",    "queen": false },
+          { "type": "brood",   "issue": "ok",    "queen": true  }
+          /* pad to 18 frames */
+        ]
+      }
+    }
+  }
+}
