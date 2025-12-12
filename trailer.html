@@ -187,6 +187,16 @@
       background:rgba(255,255,255,0.8);
       padding:6px 12px;
       border-radius:999px;
+      padding:8px;
+      display:grid;
+      gap:2px;
+    }
+
+    .robot-row{
+      height:6px;
+      background:transparent;
+      border-radius:3px;
+      position:relative;
     }
 
     .frame-name{
@@ -270,6 +280,7 @@
     }
 
     function hiveCard(trailerId, hiveNum, health, hiveData){
+    function hiveCard(trailerId, hiveNum, health){
       const link = document.createElement("a");
       link.href = `hive.html?trailer=${trailerId}&hive=${hiveNum}`;
       link.className = "hive";
@@ -295,6 +306,64 @@
       // NEW layout: left column = 1,2,3 ; right column = 4,5,6
       [1,2,3].forEach(n => left.appendChild(hiveCard(id, n, byHive[n]?.health, byHive[n])));
       [4,5,6].forEach(n => right.appendChild(hiveCard(id, n, byHive[n]?.health, byHive[n])));
+      [1,2,3].forEach(n => left.appendChild(hiveCard(id, n, byHive[n]?.health)));
+      [4,5,6].forEach(n => right.appendChild(hiveCard(id, n, byHive[n]?.health)));
+
+      // Layout the hives vertically: 1-3 stacked on the left, 4-6 stacked on the right
+      const columns = {
+        left: [1, 2, 3],
+        right: [4, 5, 6]
+      };
+
+      const framesPerHive = 18;
+      const rowsPerColumn = columns.left.length * framesPerHive; // 54 rows high per column
+
+      // Two-column grid, each column tall enough for 3 stacked hives (18 frames each)
+      track.style.gridTemplateColumns = "1fr 1fr";
+      track.style.gridTemplateRows = `repeat(${rowsPerColumn}, 1fr)`;
+
+      // Map of location -> row element for quick lookup
+      const rowLookup = new Map();
+
+      const buildColumn = (hiveNums, columnIndex) => {
+        hiveNums.forEach((hiveNum, hiveIdx) => {
+          const rowOffset = hiveIdx * framesPerHive;
+          for (let frame = 1; frame <= framesPerHive; frame++) {
+            const row = document.createElement("div");
+            row.className = "robot-row";
+            row.dataset.location = `H${String(hiveNum).padStart(2,"0")}-F${String(frame).padStart(2,"0")}`;
+            row.style.gridColumn = columnIndex;
+            row.style.gridRow = rowOffset + frame;
+            track.appendChild(row);
+            rowLookup.set(row.dataset.location, row);
+          }
+        });
+      };
+
+      buildColumn(columns.left, 1);
+      buildColumn(columns.right, 2);
+
+      // Active inspection from JSON
+      const activeHive = Number(trailer.activeInspection?.hive ?? 6);
+      const activeFrame = Number(trailer.activeInspection?.frame ?? 14);
+
+      // Highlight the corresponding row
+      const locKey = `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
+      const activeRow = rowLookup.get(locKey);
+
+      if (activeRow) {
+        const side = columns.left.includes(activeHive) ? "left" : "right";
+        activeRow.classList.add("active", side === "right" ? "arrow-right" : "arrow-left");
+        activeRow.dataset.location = locKey;
+        activeRow.style.cursor = "pointer";
+        activeRow.addEventListener("click", () => {
+          window.location.href = `frame.html?trailer=${id}&hive=${activeHive}&frame=${activeFrame}`;
+        });
+      }
+
+      // Render Inspection Bay (center) using JSON + frame data
+      const locText = `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
+      document.getElementById("inspectLoc").textContent = locText;
 
       const columns = {
         left: [1, 2, 3],
