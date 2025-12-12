@@ -11,13 +11,14 @@
     :root{
       --bg:#121212;
       --panel:#1e1e1e;
-      --panelHover:#2a2a2a;
       --panelDark:#161616;
+      --panelHover:#2a2a2a;
       --text:#f4f4f4;
       --border:#ffffff33;
       --copper:#B87333;
       --copperLight:#d9a066;
-      --warning:#f1c40f;
+      --ok:#2ecc71;
+      --warn:#f1c40f;
       --danger:#e74c3c;
     }
 
@@ -47,15 +48,21 @@
     }
 
     .back{
+      display:inline-block;
+      margin-bottom:14px;
       color:var(--copper);
       text-decoration:none;
       font-size:.9em;
-      display:inline-block;
-      margin-bottom:14px;
     }
 
     h1{
-      margin-bottom:6px;
+      margin-bottom:4px;
+    }
+
+    .subtitle{
+      opacity:.75;
+      margin-bottom:18px;
+      letter-spacing:.4px;
     }
 
     .frame-grid{
@@ -69,7 +76,7 @@
     }
 
     .frame{
-      height:28px;
+      height:30px;
       border-radius:6px;
       display:flex;
       align-items:center;
@@ -77,11 +84,12 @@
       padding:0 10px;
       font-size:.85em;
       position:relative;
+      border:1px solid transparent;
     }
 
     .frame.empty{
       background:#0e0e0e;
-      border:1px solid #222;
+      border-color:#222;
     }
 
     .frame.partial{
@@ -90,7 +98,7 @@
         var(--copperLight),
         #2a2a2a
       );
-      border:1px solid var(--copperLight);
+      border-color:var(--copperLight);
     }
 
     .frame.honey{
@@ -106,11 +114,11 @@
 
     .frame.brood{
       background:var(--copper);
-      border:1px solid var(--copperLight);
+      border-color:var(--copperLight);
     }
 
     .frame-number{
-      opacity:.8;
+      opacity:.85;
     }
 
     .status-dot{
@@ -120,9 +128,9 @@
       margin-left:8px;
     }
 
-    .ok{ background:#2ecc71 }
-    .warn{ background:var(--warning) }
-    .danger{ background:var(--danger) }
+    .ok{ background:var(--ok); }
+    .warn{ background:var(--warn); }
+    .danger{ background:var(--danger); }
 
     .queen{
       position:absolute;
@@ -135,17 +143,31 @@
 
 <body>
   <header>
-    <img src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png">
+    <img src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png" alt="RoBee Logo">
   </header>
 
   <main>
-    <a href="trailer.html?id=TRLR-01" class="back">← Back to trailer</a>
+    <a id="backLink" class="back">← Back to trailer</a>
 
-    <h1>Hive 6</h1>
+    <h1 id="hiveTitle"></h1>
+    <div id="hiveSubtitle" class="subtitle"></div>
+
     <div class="frame-grid" id="frameGrid"></div>
   </main>
 
   <script>
+    const params = new URLSearchParams(window.location.search);
+    const trailerId = params.get("trailer");
+    const hiveNumber = parseInt(params.get("hive"), 10);
+
+    document.getElementById("hiveTitle").textContent = `Hive ${hiveNumber}`;
+    document.getElementById("hiveSubtitle").textContent =
+      `Trailer ${trailerId?.replace("TRLR-","")} · 18 frames`;
+
+    document.getElementById("backLink").href =
+      `trailer.html?id=${trailerId}`;
+
+    // Mock per-frame data (can be replaced by live API later)
     const frames = [
       {type:"empty"},
       {type:"partial"},
@@ -169,14 +191,17 @@
 
     const grid = document.getElementById("frameGrid");
 
-    frames.forEach((f,i)=>{
+    frames.forEach((f, i) => {
       const row = document.createElement("div");
       row.className = `frame ${f.type}`;
+      row.dataset.location = `H${String(hiveNumber).padStart(2,"0")}-F${String(i+1).padStart(2,"0")}`;
+
       row.innerHTML = `
-        <span class="frame-number">Frame ${i+1}</span>
+        <span class="frame-number">Frame ${i + 1}</span>
         ${f.queen ? '<span class="queen">👑</span>' : ''}
-        <span class="status-dot ${f.issue || 'ok'}"></span>
+        <span class="status-dot ${f.issue || "ok"}"></span>
       `;
+
       grid.appendChild(row);
     });
   </script>
