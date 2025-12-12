@@ -4,19 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>RoBee – Frame Library</title>
+
   <style>
     :root{
       --bg0:#07080b;
       --bg1:#0b0d12;
-      --panel:#10131a;
-      --panel2:#0f1218;
-      --panel3:#0c0f15;
       --text:#e9ecf2;
       --muted:#a2abb6;
       --line:#1f2530;
 
       --copper:#b87333;
-      --copper2:#d18b45;
       --copperGlow: rgba(184,115,51,.22);
 
       --green:#2ecc71;
@@ -33,6 +30,7 @@
 
     *{ box-sizing:border-box; }
     html, body{ height:100%; }
+
     body{
       margin:0;
       font-family: var(--font);
@@ -44,50 +42,95 @@
         linear-gradient(180deg, var(--bg0), var(--bg1));
     }
 
-    /* ===== Top Bar ===== */
-    header{
+    /* ===== Header ===== */
+    .topbar{
       position: sticky;
       top: 0;
       z-index: 50;
-      padding: 16px 18px 14px;
-      border-bottom: 1px solid rgba(31,37,48,.9);
-      background: rgba(7,8,11,.62);
+      padding: 14px 18px 0;
+      background: rgba(7,8,11,.68);
       backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(31,37,48,.85);
     }
 
-    .top{
+    .topbar-inner{
       max-width: 1240px;
       margin: 0 auto;
+      padding: 0 0 12px;
       display:flex;
-      align-items:flex-start;
+      align-items:center;
       justify-content:space-between;
       gap: 14px;
       flex-wrap: wrap;
     }
 
-    .brand{
-      display:flex;
-      flex-direction:column;
-      gap: 6px;
-      min-width: 260px;
+    .copper-line{
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg,
+        rgba(184,115,51,0),
+        rgba(184,115,51,.55),
+        rgba(184,115,51,0)
+      );
     }
-    .brand h1{
-      margin:0;
-      font-size: 16px;
-      letter-spacing: .3px;
-      font-weight: 700;
+
+    .left{
       display:flex;
       align-items:center;
-      gap:10px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    .brand h1 .mark{
-      width:10px;
-      height:10px;
-      border-radius: 50%;
-      background: var(--copper);
-      box-shadow: 0 0 0 6px rgba(184,115,51,.10);
+
+    .back-btn{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,37,48,.95);
+      background: rgba(10,12,17,.55);
+      color: rgba(233,236,242,.95);
+      text-decoration:none;
+      font-size: 13px;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+      white-space: nowrap;
     }
-    .brand .sub{
+    .back-btn:hover{
+      border-color: rgba(184,115,51,.55);
+      box-shadow: 0 0 0 4px rgba(184,115,51,.10);
+      transform: translateY(-1px);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+    }
+
+    .logo{
+      width: 92px; /* narrower logo */
+      height: auto;
+      display:block;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,.35));
+      opacity: .95;
+    }
+
+    .brand-copy{
+      display:flex;
+      flex-direction:column;
+      gap: 4px;
+      min-width: 180px;
+    }
+
+    .brand-title{
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: .3px;
+      color: var(--text);
+    }
+
+    .brand-sub{
       font-size: 12px;
       color: var(--muted);
     }
@@ -150,6 +193,7 @@
     button{
       cursor:pointer;
       transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+      white-space: nowrap;
     }
     button:hover{
       border-color: rgba(184,115,51,.55);
@@ -326,6 +370,7 @@
       background:
         radial-gradient(420px 220px at 20% 10%, rgba(184,115,51,.10), transparent 55%),
         linear-gradient(180deg, rgba(12,15,21,.8), rgba(8,10,14,.9));
+      text-align:center;
     }
     .placeholder code{
       color: rgba(233,236,242,.92);
@@ -359,7 +404,6 @@
       font-weight: 700;
     }
 
-    /* ===== Responsive ===== */
     @media (max-width: 900px){
       .frame-body{ grid-template-columns: 1fr; }
       .head-left{ min-width: unset; }
@@ -369,293 +413,315 @@
 </head>
 
 <body>
-<header>
-  <div class="top">
-    <div class="brand">
-      <div class="brand-row">
-        <img
-          class="logo"
-          src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png"
-          alt="RoBee"
-        />
-        <div class="brand-copy">
-          <h1>RoBee <span class="muted">Frame Library</span></h1>
-          <div class="sub" id="status">Loading frames_index.json…</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="left">
+        <a id="backToHive" class="back-btn" href="hive.html">← Back to Hive</a>
+
+        <div class="brand">
+          <img
+            class="logo"
+            src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png"
+            alt="RoBee"
+          />
+          <div class="brand-copy">
+            <div class="brand-title">Frame Library</div>
+            <div class="brand-sub" id="status">Loading frames_index.json…</div>
+          </div>
         </div>
+      </div>
+
+      <div class="controls">
+        <div class="pill">
+          <label for="trailerSelect">Trailer</label>
+          <select id="trailerSelect"></select>
+        </div>
+
+        <div class="pill">
+          <label for="hiveSelect">Hive</label>
+          <select id="hiveSelect"></select>
+        </div>
+
+        <button id="jumpInspectionBtn" class="btn-primary" type="button">Active Inspection</button>
+        <button id="reloadBtn" type="button">Reload</button>
       </div>
     </div>
 
-    <div class="controls">
-      <div class="pill">
-        <label for="trailerSelect">Trailer</label>
-        <select id="trailerSelect"></select>
-      </div>
+    <div class="copper-line"></div>
+  </header>
 
-      <div class="pill">
-        <label for="hiveSelect">Hive</label>
-        <select id="hiveSelect"></select>
-      </div>
+  <main>
+    <div class="grid" id="grid"></div>
 
-      <button id="jumpInspectionBtn" class="btn-primary" type="button">Active Inspection</button>
-      <button id="reloadBtn" type="button">Reload</button>
+    <div class="hint">
+      <div>Reading <code>frames_index.json</code> directly (POC-safe; does not change your other pages).</div>
+      <div>Tip: set <code>asset_base_url</code> to your image folder root.</div>
     </div>
-  </div>
-</header>
+  </main>
 
+  <script>
+    // ======= CONFIG =======
+    const FRAMES_INDEX_URL = 'frames_index.json';
 
-<main>
-  <div class="grid" id="grid"></div>
-
-  <div class="hint">
-    <div>Reading <code>frames_index.json</code> directly (POC-safe; does not change your other pages).</div>
-    <div>Tip: set <code>asset_base_url</code> to your image folder root.</div>
-  </div>
-</main>
-
-<script>
-  // ======= CONFIG =======
-  const FRAMES_INDEX_URL = 'frames_index.json';
-
-  // ======= HELPERS =======
-  function dotClass(status){
-    if(status === 'red') return 'red';
-    if(status === 'yellow') return 'yellow';
-    return 'green';
-  }
-
-  function safeNum(n){
-    if(typeof n !== 'number' || Number.isNaN(n)) return null;
-    return Math.round(n);
-  }
-
-  function buildImgUrl(base, relPath){
-    if(!relPath) return '';
-    if(/^https?:\/\//i.test(relPath)) return relPath;
-    const b = (base || '').replace(/\/+$/,'');
-    const p = relPath.replace(/^\/+/,'');
-    return b ? `${b}/${p}` : p;
-  }
-
-  function createOption(value, label){
-    const opt = document.createElement('option');
-    opt.value = value;
-    opt.textContent = label;
-    return opt;
-  }
-
-  function getActiveInspection(data){
-    return data.currentInspection || null;
-  }
-
-  // ======= RENDER =======
-  function render(data, trailerId, hiveId){
-    const grid = document.getElementById('grid');
-    grid.innerHTML = '';
-
-    const trailer = (data.trailers || []).find(t => t.trailer_id === trailerId);
-    if(!trailer){
-      grid.innerHTML = `<div style="color:var(--muted);font-size:12px;">No trailer found for ${trailerId}</div>`;
-      return;
+    // ======= HELPERS =======
+    function dotClass(status){
+      if(status === 'red') return 'red';
+      if(status === 'yellow') return 'yellow';
+      return 'green';
     }
 
-    const hive = (trailer.hives || []).find(h => String(h.hive_id) === String(hiveId));
-    if(!hive){
-      grid.innerHTML = `<div style="color:var(--muted);font-size:12px;">No hive found for Hive ${hiveId}</div>`;
-      return;
+    function safeNum(n){
+      if(typeof n !== 'number' || Number.isNaN(n)) return null;
+      return Math.round(n);
     }
 
-    const base = data.asset_base_url || '';
-    const active = getActiveInspection(data);
-    const activeKey = active ? `${active.trailer_id}-${active.hive_id}-${active.frame_number}` : null;
+    function buildImgUrl(base, relPath){
+      if(!relPath) return '';
+      if(/^https?:\/\//i.test(relPath)) return relPath;
+      const b = (base || '').replace(/\/+$/,'');
+      const p = relPath.replace(/^\/+/,'');
+      return b ? `${b}/${p}` : p;
+    }
 
-    for(const frame of (hive.frames || [])){
-      const frameNum = frame.frame_number;
-      const roll = frame.rollup || {};
-      const summary = Array.isArray(roll.summary) ? roll.summary.join(' • ') : '';
+    function createOption(value, label){
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = label;
+      return opt;
+    }
 
-      const key = `${trailerId}-${hiveId}-${frameNum}`;
-      const isActive = (activeKey && key === activeKey);
+    function getActiveInspection(data){
+      return data.currentInspection || null;
+    }
 
-      const status = (roll.dot_status || 'green');
-      const attention = (typeof roll.attention_score === 'number') ? roll.attention_score : null;
+    function updateBackLink(){
+      const trailerId = document.getElementById('trailerSelect')?.value;
+      const hiveId = document.getElementById('hiveSelect')?.value;
 
-      const card = document.createElement('div');
-      card.className = `frame-card ${isActive ? 'active' : ''}`;
-      card.id = `frame-${frameNum}`;
+      const link = document.getElementById('backToHive');
+      if(!link) return;
 
-      card.innerHTML = `
-        <div class="frame-head">
-          <div class="head-left">
-            <div class="dot ${dotClass(status)}" title="Status: ${status}"></div>
-            <div class="chip">Frame ${String(frameNum).padStart(2,'0')}</div>
-            ${isActive ? `<div class="chip copper">Active Inspection</div>` : ``}
+      // If your hive.html uses different param names, adjust here.
+      link.href = `hive.html?trailer=${encodeURIComponent(trailerId)}&hive=${encodeURIComponent(hiveId)}`;
+    }
+
+    // ======= RENDER =======
+    function render(data, trailerId, hiveId){
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+
+      const trailer = (data.trailers || []).find(t => t.trailer_id === trailerId);
+      if(!trailer){
+        grid.innerHTML = `<div style="color:var(--muted);font-size:12px;">No trailer found for ${trailerId}</div>`;
+        return;
+      }
+
+      const hive = (trailer.hives || []).find(h => String(h.hive_id) === String(hiveId));
+      if(!hive){
+        grid.innerHTML = `<div style="color:var(--muted);font-size:12px;">No hive found for Hive ${hiveId}</div>`;
+        return;
+      }
+
+      const base = data.asset_base_url || '';
+      const active = getActiveInspection(data);
+      const activeKey = active ? `${active.trailer_id}-${active.hive_id}-${active.frame_number}` : null;
+
+      for(const frame of (hive.frames || [])){
+        const frameNum = frame.frame_number;
+        const roll = frame.rollup || {};
+        const summary = Array.isArray(roll.summary) ? roll.summary.join(' • ') : '';
+
+        const key = `${trailerId}-${hiveId}-${frameNum}`;
+        const isActive = (activeKey && key === activeKey);
+
+        const status = (roll.dot_status || 'green');
+        const attention = (typeof roll.attention_score === 'number') ? roll.attention_score : null;
+
+        const card = document.createElement('div');
+        card.className = `frame-card ${isActive ? 'active' : ''}`;
+        card.id = `frame-${frameNum}`;
+
+        card.innerHTML = `
+          <div class="frame-head">
+            <div class="head-left">
+              <div class="dot ${dotClass(status)}" title="Status: ${status}"></div>
+              <div class="chip">Frame ${String(frameNum).padStart(2,'0')}</div>
+              ${isActive ? `<div class="chip copper">Active Inspection</div>` : ``}
+            </div>
+            <div class="head-right">
+              ${summary ? `<span>${summary}</span>` : `<span>No rollup summary</span>`}
+              ${attention !== null ? `<span>Attention <b>${attention}</b></span>` : ``}
+              ${roll.queen_likelihood ? `<span>Queen <b>${roll.queen_likelihood}</b></span>` : ``}
+            </div>
           </div>
-          <div class="head-right">
-            ${summary ? `<span>${summary}</span>` : `<span>No rollup summary</span>`}
-            ${attention !== null ? `<span>Attention <b>${attention}</b></span>` : ``}
-            ${roll.queen_likelihood ? `<span>Queen <b>${roll.queen_likelihood}</b></span>` : ``}
+          <div class="frame-body">
+            ${renderSidePanel(base, frame, 'A')}
+            ${renderSidePanel(base, frame, 'B')}
           </div>
-        </div>
-        <div class="frame-body">
-          ${renderSidePanel(base, frame, 'A')}
-          ${renderSidePanel(base, frame, 'B')}
+        `;
+
+        grid.appendChild(card);
+      }
+    }
+
+    function renderSidePanel(base, frame, side){
+      // Accept either "latest" or "sides" (future-proof)
+      const node = (frame.latest && frame.latest[side]) || (frame.sides && frame.sides[side]) || null;
+      const imgRel = node?.image_path || node?.image || '';
+      const imgUrl = buildImgUrl(base, imgRel);
+
+      const a = node?.analysis || {};
+      const brood = safeNum(a.brood_pct ?? a.broodPct);
+      const capped = safeNum(a.capped_brood_pct ?? a.cappedBroodPct);
+      const honey = safeNum(a.honey_pct ?? a.honeyPct);
+      const pollen = safeNum(a.pollen_pct ?? a.pollenPct);
+      const drawn = safeNum(a.drawn_comb_pct ?? a.drawnCombPct);
+      const conf = (typeof a.confidence === 'number') ? a.confidence : null;
+
+      const flags = Array.isArray(a.flags) ? a.flags : (Array.isArray(a.visual_flags) ? a.visual_flags : []);
+      const capturedAt = node?.captured_at || node?.capturedAt || '';
+
+      const placeholder = `
+        <div class="placeholder">
+          <div>
+            No image for Side ${side} yet.<br><br>
+            Expected path example:<br>
+            <code>.../frame_01/${side}.jpg</code>
+          </div>
+        </div>`;
+
+      return `
+        <div class="panel">
+          <div class="label">Side ${side}</div>
+          ${imgUrl ? `<img src="${imgUrl}" alt="Frame side ${side}">` : placeholder}
+          <div class="meta">
+            ${brood !== null ? `<div class="kv">Brood <span>${brood}%</span></div>` : ``}
+            ${capped !== null ? `<div class="kv">Capped <span>${capped}%</span></div>` : ``}
+            ${honey !== null ? `<div class="kv">Honey <span>${honey}%</span></div>` : ``}
+            ${pollen !== null ? `<div class="kv">Pollen <span>${pollen}%</span></div>` : ``}
+            ${drawn !== null ? `<div class="kv">Drawn <span>${drawn}%</span></div>` : ``}
+            ${conf !== null ? `<div class="kv">Conf <span>${conf.toFixed(2)}</span></div>` : ``}
+            ${capturedAt ? `<div class="kv">Captured <span>${capturedAt}</span></div>` : ``}
+            ${flags.length ? `<div class="kv">Flags <span>${flags.join(', ')}</span></div>` : ``}
+          </div>
         </div>
       `;
-
-      grid.appendChild(card);
-    }
-  }
-
-  function renderSidePanel(base, frame, side){
-    // Accept either "latest" or "sides" (future-proof)
-    const node = (frame.latest && frame.latest[side]) || (frame.sides && frame.sides[side]) || null;
-    const imgRel = node?.image_path || node?.image || '';
-    const imgUrl = buildImgUrl(base, imgRel);
-
-    const a = node?.analysis || {};
-    const brood = safeNum(a.brood_pct ?? a.broodPct);
-    const capped = safeNum(a.capped_brood_pct ?? a.cappedBroodPct);
-    const honey = safeNum(a.honey_pct ?? a.honeyPct);
-    const pollen = safeNum(a.pollen_pct ?? a.pollenPct);
-    const drawn = safeNum(a.drawn_comb_pct ?? a.drawnCombPct);
-    const conf = (typeof a.confidence === 'number') ? a.confidence : null;
-
-    const flags = Array.isArray(a.flags) ? a.flags : (Array.isArray(a.visual_flags) ? a.visual_flags : []);
-    const capturedAt = node?.captured_at || node?.capturedAt || '';
-
-    const placeholder = `
-      <div class="placeholder">
-        <div>
-          No image for Side ${side} yet.<br><br>
-          Expected path example:<br>
-          <code>.../frame_01/${side}.jpg</code>
-        </div>
-      </div>`;
-
-    return `
-      <div class="panel">
-        <div class="label">Side ${side}</div>
-        ${imgUrl ? `<img src="${imgUrl}" alt="Frame side ${side}">` : placeholder}
-        <div class="meta">
-          ${brood !== null ? `<div class="kv">Brood <span>${brood}%</span></div>` : ``}
-          ${capped !== null ? `<div class="kv">Capped <span>${capped}%</span></div>` : ``}
-          ${honey !== null ? `<div class="kv">Honey <span>${honey}%</span></div>` : ``}
-          ${pollen !== null ? `<div class="kv">Pollen <span>${pollen}%</span></div>` : ``}
-          ${drawn !== null ? `<div class="kv">Drawn <span>${drawn}%</span></div>` : ``}
-          ${conf !== null ? `<div class="kv">Conf <span>${conf.toFixed(2)}</span></div>` : ``}
-          ${capturedAt ? `<div class="kv">Captured <span>${capturedAt}</span></div>` : ``}
-          ${flags.length ? `<div class="kv">Flags <span>${flags.join(', ')}</span></div>` : ``}
-        </div>
-      </div>
-    `;
-  }
-
-  // ======= LOAD + BOOT =======
-  let DATA = null;
-
-  async function load(){
-    const status = document.getElementById('status');
-    status.textContent = 'Loading frames_index.json…';
-
-    const res = await fetch(FRAMES_INDEX_URL, { cache: 'no-store' });
-    if(!res.ok) throw new Error(`Failed to load ${FRAMES_INDEX_URL}: ${res.status}`);
-    const data = await res.json();
-
-    if(!Array.isArray(data.trailers)){
-      throw new Error('frames_index.json must contain a top-level "trailers" array.');
     }
 
-    DATA = data;
-    status.textContent = `Loaded ${data.trailers.length} trailer(s).`;
+    // ======= LOAD + BOOT =======
+    let DATA = null;
 
-    populateSelectors(data);
-  }
+    async function load(){
+      const status = document.getElementById('status');
+      status.textContent = 'Loading frames_index.json…';
 
-  function populateSelectors(data){
-    const trailerSel = document.getElementById('trailerSelect');
-    const hiveSel = document.getElementById('hiveSelect');
+      const res = await fetch(FRAMES_INDEX_URL, { cache: 'no-store' });
+      if(!res.ok) throw new Error(`Failed to load ${FRAMES_INDEX_URL}: ${res.status}`);
+      const data = await res.json();
 
-    trailerSel.innerHTML = '';
-    for(const t of data.trailers){
-      trailerSel.appendChild(createOption(t.trailer_id, t.name || t.trailer_id));
+      if(!Array.isArray(data.trailers)){
+        throw new Error('frames_index.json must contain a top-level "trailers" array.');
+      }
+
+      DATA = data;
+      status.textContent = `Loaded ${data.trailers.length} trailer(s).`;
+
+      populateSelectors(data);
     }
 
-    const active = getActiveInspection(data);
-    const defaultTrailer = active?.trailer_id || data.trailers[0]?.trailer_id;
-    trailerSel.value = defaultTrailer;
+    function populateSelectors(data){
+      const trailerSel = document.getElementById('trailerSelect');
+      const hiveSel = document.getElementById('hiveSelect');
 
-    const t = data.trailers.find(x => x.trailer_id === trailerSel.value);
-    hiveSel.innerHTML = '';
-    for(const h of (t?.hives || [])){
-      hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
+      trailerSel.innerHTML = '';
+      for(const t of data.trailers){
+        trailerSel.appendChild(createOption(t.trailer_id, t.name || t.trailer_id));
+      }
+
+      const active = getActiveInspection(data);
+      const defaultTrailer = active?.trailer_id || data.trailers[0]?.trailer_id;
+      trailerSel.value = defaultTrailer;
+
+      const t = data.trailers.find(x => x.trailer_id === trailerSel.value);
+      hiveSel.innerHTML = '';
+      for(const h of (t?.hives || [])){
+        hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
+      }
+
+      const defaultHive = (active && active.trailer_id === defaultTrailer)
+        ? String(active.hive_id)
+        : String((t?.hives || [])[0]?.hive_id || 1);
+
+      hiveSel.value = defaultHive;
+
+      render(DATA, trailerSel.value, hiveSel.value);
+      updateBackLink();
     }
 
-    const defaultHive = (active && active.trailer_id === defaultTrailer)
-      ? String(active.hive_id)
-      : String((t?.hives || [])[0]?.hive_id || 1);
+    function jumpToInspection(){
+      if(!DATA) return;
+      const active = getActiveInspection(DATA);
+      if(!active) return;
 
-    hiveSel.value = defaultHive;
+      document.getElementById('trailerSelect').value = active.trailer_id;
+      const trailer = DATA.trailers.find(t => t.trailer_id === active.trailer_id);
 
-    render(DATA, trailerSel.value, hiveSel.value);
-  }
+      const hiveSel = document.getElementById('hiveSelect');
+      hiveSel.innerHTML = '';
+      for(const h of (trailer?.hives || [])){
+        hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
+      }
+      hiveSel.value = String(active.hive_id);
 
-  function jumpToInspection(){
-    if(!DATA) return;
-    const active = getActiveInspection(DATA);
-    if(!active) return;
+      updateBackLink();
+      render(DATA, active.trailer_id, active.hive_id);
 
-    document.getElementById('trailerSelect').value = active.trailer_id;
-    const trailer = DATA.trailers.find(t => t.trailer_id === active.trailer_id);
-
-    const hiveSel = document.getElementById('hiveSelect');
-    hiveSel.innerHTML = '';
-    for(const h of (trailer?.hives || [])){
-      hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
+      const el = document.getElementById(`frame-${active.frame_number}`);
+      if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    hiveSel.value = String(active.hive_id);
 
-    render(DATA, active.trailer_id, active.hive_id);
+    // Events
+    document.getElementById('reloadBtn').addEventListener('click', async () => {
+      try{ await load(); }
+      catch(err){
+        document.getElementById('status').textContent = err.message;
+        console.error(err);
+      }
+    });
 
-    const el = document.getElementById(`frame-${active.frame_number}`);
-    if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+    document.getElementById('jumpInspectionBtn').addEventListener('click', () => jumpToInspection());
 
-  // Events
-  document.getElementById('reloadBtn').addEventListener('click', async () => {
-    try{ await load(); }
-    catch(err){
-      document.getElementById('status').textContent = err.message;
-      console.error(err);
-    }
-  });
+    document.getElementById('trailerSelect').addEventListener('change', () => {
+      if(!DATA) return;
+      const trailerId = document.getElementById('trailerSelect').value;
+      const t = DATA.trailers.find(x => x.trailer_id === trailerId);
 
-  document.getElementById('jumpInspectionBtn').addEventListener('click', () => jumpToInspection());
+      const hiveSel = document.getElementById('hiveSelect');
+      hiveSel.innerHTML = '';
+      for(const h of (t?.hives || [])){
+        hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
+      }
 
-  document.getElementById('trailerSelect').addEventListener('change', () => {
-    if(!DATA) return;
-    const t = DATA.trailers.find(x => x.trailer_id === document.getElementById('trailerSelect').value);
-    const hiveSel = document.getElementById('hiveSelect');
-    hiveSel.innerHTML = '';
-    for(const h of (t?.hives || [])){
-      hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
-    }
-    hiveSel.value = String((t?.hives || [])[0]?.hive_id || 1);
-    render(DATA, document.getElementById('trailerSelect').value, hiveSel.value);
-  });
+      hiveSel.value = String((t?.hives || [])[0]?.hive_id || 1);
 
-  document.getElementById('hiveSelect').addEventListener('change', () => {
-    if(!DATA) return;
-    render(DATA, document.getElementById('trailerSelect').value, document.getElementById('hiveSelect').value);
-  });
+      render(DATA, trailerId, hiveSel.value);
+      updateBackLink();
+    });
 
-  // Boot
-  (async () => {
-    try{ await load(); }
-    catch(err){
-      document.getElementById('status').textContent = err.message;
-      console.error(err);
-    }
-  })();
-</script>
+    document.getElementById('hiveSelect').addEventListener('change', () => {
+      if(!DATA) return;
+      render(DATA, document.getElementById('trailerSelect').value, document.getElementById('hiveSelect').value);
+      updateBackLink();
+    });
+
+    // Boot
+    (async () => {
+      try{ await load(); }
+      catch(err){
+        document.getElementById('status').textContent = err.message;
+        console.error(err);
+      }
+    })();
+  </script>
 </body>
 </html>
