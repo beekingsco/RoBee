@@ -1,0 +1,130 @@
+<!-- trailer.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoBee Trailer</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto Condensed', sans-serif;
+      background: #121212;
+      color: #f4f4f4;
+    }
+
+    header {
+      background: #1e1e1e;
+      padding: 12px;
+      text-align: center;
+      border-bottom: 2px solid rgba(184,115,51,0.7);
+    }
+
+    header img {
+      width: 50%;
+      max-width: 260px;
+      height: auto;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section {
+      background: #1e1e1e;
+      border: 1px solid #ffffff33;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hives {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .hive {
+      background: #2a2a2a;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .dot {
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .green { background:#2ecc71; }
+    .yellow { background:#f1c40f; }
+    .red { background:#e74c3c; }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #B87333;
+      text-decoration: none;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png" alt="RoBee Logo">
+  </header>
+
+  <main>
+    <a href="index.html" class="back">← Back to trailers</a>
+
+    <h1 id="trailerTitle"></h1>
+    <p id="trailerCode"></p>
+
+    <div class="section">
+      <h2>Hive Status</h2>
+      <div class="hives" id="hiveGrid"></div>
+    </div>
+  </main>
+
+  <script>
+    const trailers = {
+      "TRLR-01": {
+        name: "Trailer 1",
+        code: "ABC123XYZ987",
+        hives: ["green","green","green","green","green","green"]
+      },
+      "TRLR-02": {
+        name: "Trailer 2",
+        code: "K9Q4M2Z8T1XR",
+        hives: ["green","yellow","green","green","green","green"]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const trailer = trailers[id];
+
+    if (trailer) {
+      document.getElementById("trailerTitle").textContent = trailer.name;
+      document.getElementById("trailerCode").textContent = "Registration: " + trailer.code;
+
+      const grid = document.getElementById("hiveGrid");
+      trailer.hives.forEach((status, i) => {
+        const hive = document.createElement("div");
+        hive.className = "hive";
+        hive.innerHTML = `Hive ${i+1}<br><span class="dot ${status}"></span>`;
+        grid.appendChild(hive);
+      });
+    }
+  </script>
+</body>
+</html>
