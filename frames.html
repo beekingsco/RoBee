@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RoBee – Frames Library</title>
+  <style>
+    :root{
+      --bg:#0b0c0f;
+      --card:#12141a;
+      --card2:#0f1116;
+      --text:#e8e8ea;
+      --muted:#9aa3ad;
+      --copper:#b87333;
+      --line:#232833;
+      --green:#2ecc71;
+      --yellow:#f1c40f;
+      --red:#e74c3c;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(184,115,51,.16), transparent 60%),
+                  radial-gradient(900px 500px at 100% 0%, rgba(184,115,51,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:20px 18px 10px;
+      border-bottom:1px solid var(--line);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(11,12,15,0.75);
+      z-index: 10;
+    }
+    .title-row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    select, button{
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    button{
+      cursor:pointer;
+    }
+    button:hover{ border-color: rgba(184,115,51,.55); }
+    main{ padding: 16px 18px 28px; max-width: 1200px; margin: 0 auto; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .frame-card{
+      background: linear-gradient(180deg, rgba(184,115,51,.06), transparent 35%), var(--card2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .frame-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+    }
+    .left-head{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .badge{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(184,115,51,.45);
+      background: rgba(184,115,51,.10);
+      color: var(--text);
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: 0 0 0 6px rgba(0,0,0,.12) inset;
+    }
+    .dot.green{ background: var(--green); }
+    .dot.yellow{ background: var(--yellow); }
+    .dot.red{ background: var(--red); }
+
+    .summary{
+      color: var(--muted);
+      font-size: 12px;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      text-align:right;
+    }
+    .summary b{ color: var(--text); font-weight: 600; }
+    .inspection{
+      border-left: 3px solid var(--copper);
+    }
+
+    .frame-body{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px;
+    }
+    .panel{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      min-height: 190px;
+    }
+    .panel .label{
+      position:absolute;
+      top:10px; left:10px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.35);
+      color: var(--text);
+      z-index:2;
+    }
+    .panel img{
+      width:100%;
+      height: 210px;
+      object-fit: cover;
+      display:block;
+      filter: contrast(1.05) saturate(1.02);
+      background: #0a0b0e;
+    }
+    .panel .meta{
+      padding: 10px 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px 14px;
+      border-top: 1px solid var(--line);
+    }
+    .kv{
+      display:flex;
+      gap:6px;
+      align-items:baseline;
+      white-space:nowrap;
+    }
+    .kv span{ color: var(--text); font-weight: 600; }
+
+    .warn{
+      color: var(--yellow);
+      font-weight: 600;
+    }
+    .danger{
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .foot{
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 860px){
+      .frame-body{ grid-template-columns: 1fr; }
+      .left-head{ min-width: unset; }
+      .summary{ text-align:left; justify-content:flex-start; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <div>
+      <h1>RoBee Frames Library</h1>
+      <div class="sub" id="status">Loading frames_index.json…</div>
+    </div>
+    <div class="controls">
+      <select id="trailerSelect" title="Trailer"></select>
+      <select id="hiveSelect" title="Hive"></select>
+      <button id="jumpInspectionBtn" type="button">Jump to Active Inspection</button>
+      <button id="reloadBtn" type="button">Reload</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="foot">
+    Tip: This page reads <code>frames_index.json</code> directly and does not affect your existing UI pages.
+  </div>
+</main>
+
+<script>
+  // ======= CONFIG =======
+  // Update these if your file lives elsewhere
+  const FRAMES_INDEX_URL = 'frames_index.json';
+
+  // ======= HELPERS =======
+  function dotClass(status){
+    if(status === 'red') return 'red';
+    if(status === 'yellow') return 'yellow';
+    return 'green';
+  }
+
+  function safeNum(n){
+    if(typeof n !== 'number' || Number.isNaN(n)) return null;
+    return Math.round(n);
+  }
+
+  function buildImgUrl(base, relPath){
+    if(!relPath) return '';
+    if(/^https?:\/\//i.test(relPath)) return relPath;
+    const b = (base || '').replace(/\/+$/,'');
+    const p = relPath.replace(/^\/+/,'');
+    return b ? `${b}/${p}` : p;
+  }
+
+  function createOption(value, label){
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = label;
+    return opt;
+  }
+
+  function getActiveInspection(data){
+    // Supports either:
+    // - data.currentInspection (new schema)
+    // - data.trailers[].activeInspection (fallback if you adapt later)
+    return data.currentInspection || null;
+  }
+
+  // ======= RENDER =======
+  function render(data, trailerId, hiveId){
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+
+    const trailer = (data.trailers || []).find(t => t.trailer_id === trailerId);
+    if(!trailer){
+      grid.innerHTML = `<div class="sub">No trailer found for ${trailerId}</div>`;
+      return;
+    }
+    const hive = (trailer.hives || []).find(h => String(h.hive_id) === String(hiveId));
+    if(!hive){
+      grid.innerHTML = `<div class="sub">No hive found for Hive ${hiveId}</div>`;
+      return;
+    }
+
+    const base = data.asset_base_url || '';
+    const active = getActiveInspection(data);
+    const activeKey = active ? `${active.trailer_id}-${active.hive_id}-${active.frame_number}` : null;
+
+    for(const frame of (hive.frames || [])){
+      const frameNum = frame.frame_number;
+      const roll = frame.rollup || {};
+      const summary = Array.isArray(roll.summary) ? roll.summary.join(' • ') : '';
+
+      const key = `${trailerId}-${hiveId}-${frameNum}`;
+      const isActive = (activeKey && key === activeKey);
+
+      const card = document.createElement('div');
+      card.className = `frame-card ${isActive ? 'inspection' : ''}`;
+      card.id = `frame-${frameNum}`;
+
+      const status = (roll.dot_status || 'green');
+      const attention = (typeof roll.attention_score === 'number') ? roll.attention_score : null;
+
+      card.innerHTML = `
+        <div class="frame-head">
+          <div class="left-head">
+            <div class="dot ${dotClass(status)}" title="Status: ${status}"></div>
+            <div class="badge">Frame ${String(frameNum).padStart(2,'0')}</div>
+            ${isActive ? `<div class="badge">Active Inspection</div>` : ``}
+          </div>
+          <div class="summary">
+            ${summary ? `<span>${summary}</span>` : `<span>No rollup summary</span>`}
+            ${attention !== null ? `<span>Attention: <b>${attention}</b></span>` : ``}
+            ${roll.queen_likelihood ? `<span>Queen: <b>${roll.queen_likelihood}</b></span>` : ``}
+          </div>
+        </div>
+        <div class="frame-body">
+          ${renderSidePanel(base, frame, 'A')}
+          ${renderSidePanel(base, frame, 'B')}
+        </div>
+      `;
+
+      grid.appendChild(card);
+    }
+  }
+
+  function renderSidePanel(base, frame, side){
+    // Accept either "latest" or "sides" naming (future-proof)
+    const node = (frame.latest && frame.latest[side]) || (frame.sides && frame.sides[side]) || null;
+    const imgRel = node?.image_path || node?.image || '';
+    const imgUrl = buildImgUrl(base, imgRel);
+
+    const a = node?.analysis || {};
+    const brood = safeNum(a.brood_pct ?? a.broodPct);
+    const capped = safeNum(a.capped_brood_pct ?? a.cappedBroodPct);
+    const honey = safeNum(a.honey_pct ?? a.honeyPct);
+    const pollen = safeNum(a.pollen_pct ?? a.pollenPct);
+    const drawn = safeNum(a.drawn_comb_pct ?? a.drawnCombPct);
+    const conf = (typeof a.confidence === 'number') ? a.confidence : null;
+
+    const flags = Array.isArray(a.flags) ? a.flags : (Array.isArray(a.visual_flags) ? a.visual_flags : []);
+    const capturedAt = node?.captured_at || node?.capturedAt || '';
+
+    const placeholder = `
+      <div style="padding:18px;color:var(--muted);font-size:12px;">
+        No image for Side ${side} yet.<br>
+        Add: <code>${side}.jpg</code> at the expected path.
+      </div>`;
+
+    return `
+      <div class="panel">
+        <div class="label">Side ${side}</div>
+        ${imgUrl ? `<img src="${imgUrl}" alt="Frame side ${side}">` : placeholder}
+        <div class="meta">
+          ${brood !== null ? `<div class="kv">Brood:<span>${brood}%</span></div>` : ``}
+          ${capped !== null ? `<div class="kv">Capped:<span>${capped}%</span></div>` : ``}
+          ${honey !== null ? `<div class="kv">Honey:<span>${honey}%</span></div>` : ``}
+          ${pollen !== null ? `<div class="kv">Pollen:<span>${pollen}%</span></div>` : ``}
+          ${drawn !== null ? `<div class="kv">Drawn:<span>${drawn}%</span></div>` : ``}
+          ${conf !== null ? `<div class="kv">Conf:<span>${conf.toFixed(2)}</span></div>` : ``}
+          ${capturedAt ? `<div class="kv">Captured:<span>${capturedAt}</span></div>` : ``}
+          ${flags.length ? `<div class="kv">Flags:<span>${flags.join(', ')}</span></div>` : ``}
+        </div>
+      </div>
+    `;
+  }
+
+  // ======= LOAD + BOOT =======
+  let DATA = null;
+
+  async function load(){
+    const status = document.getElementById('status');
+    status.textContent = 'Loading frames_index.json…';
+
+    const res = await fetch(FRAMES_INDEX_URL, { cache: 'no-store' });
+    if(!res.ok) throw new Error(`Failed to load ${FRAMES_INDEX_URL}: ${res.status}`);
+    const data = await res.json();
+
+    if(!Array.isArray(data.trailers)){
+      throw new Error('frames_index.json must contain a top-level "trailers" array.');
+    }
+
+    DATA = data;
+    status.textContent = `Loaded ${data.trailers.length} trailer(s).`;
+
+    populateSelectors(data);
+  }
+
+  function populateSelectors(data){
+    const trailerSel = document.getElementById('trailerSelect');
+    const hiveSel = document.getElementById('hiveSelect');
+
+    trailerSel.innerHTML = '';
+    for(const t of data.trailers){
+      trailerSel.appendChild(createOption(t.trailer_id, t.name || t.trailer_id));
+    }
+
+    // Default selection: active inspection trailer/hive if present; else first trailer/hive
+    const active = getActiveInspection(data);
+    const defaultTrailer = active?.trailer_id || data.trailers[0]?.trailer_id;
+    trailerSel.value = defaultTrailer;
+
+    const t = data.trailers.find(x => x.trailer_id === trailerSel.value);
+    hiveSel.innerHTML = '';
+    for(const h of (t?.hives || [])){
+      hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
+    }
+
+    const defaultHive = (active && active.trailer_id === defaultTrailer) ? String(active.hive_id) : String((t?.hives || [])[0]?.hive_id || 1);
+    hiveSel.value = defaultHive;
+
+    render(DATA, trailerSel.value, hiveSel.value);
+  }
+
+  function jumpToInspection(){
+    if(!DATA) return;
+    const active = getActiveInspection(DATA);
+    if(!active) return;
+
+    document.getElementById('trailerSelect').value = active.trailer_id;
+    const trailer = DATA.trailers.find(t => t.trailer_id === active.trailer_id);
+
+    const hiveSel = document.getElementById('hiveSelect');
+    hiveSel.innerHTML = '';
+    for(const h of (trailer?.hives || [])){
+      hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
+    }
+    hiveSel.value = String(active.hive_id);
+
+    render(DATA, active.trailer_id, active.hive_id);
+
+    // Scroll to frame
+    const el = document.getElementById(`frame-${active.frame_number}`);
+    if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Events
+  document.getElementById('reloadBtn').addEventListener('click', async () => {
+    try{
+      await load();
+    }catch(err){
+      document.getElementById('status').textContent = err.message;
+      console.error(err);
+    }
+  });
+
+  document.getElementById('jumpInspectionBtn').addEventListener('click', () => {
+    jumpToInspection();
+  });
+
+  document.getElementById('trailerSelect').addEventListener('change', () => {
+    if(!DATA) return;
+    const t = DATA.trailers.find(x => x.trailer_id === document.getElementById('trailerSelect').value);
+    const hiveSel = document.getElementById('hiveSelect');
+    hiveSel.innerHTML = '';
+    for(const h of (t?.hives || [])){
+      hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
+    }
+    hiveSel.value = String((t?.hives || [])[0]?.hive_id || 1);
+    render(DATA, document.getElementById('trailerSelect').value, hiveSel.value);
+  });
+
+  document.getElementById('hiveSelect').addEventListener('change', () => {
+    if(!DATA) return;
+    render(DATA, document.getElementById('trailerSelect').value, document.getElementById('hiveSelect').value);
+  });
+
+  // Boot
+  (async () => {
+    try{
+      await load();
+    }catch(err){
+      document.getElementById('status').textContent = err.message;
+      console.error(err);
+    }
+  })();
+</script>
+</body>
+</html>
