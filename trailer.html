@@ -44,16 +44,18 @@
       margin-bottom:16px;
     }
     .hives{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:12px;
-    }
-    .hive{
-      background:#2a2a2a;
-      border-radius:10px;
-      padding:14px;
-      text-align:center;
-    }
+  display:grid;
+  grid-template-columns: repeat(2, 1fr); /* LEFT + RIGHT columns only */
+  gap:14px;
+}
+
+/* optional: keeps hive cards a little wider and cleaner */
+.hive{
+  background:#2a2a2a;
+  border-radius:10px;
+  padding:16px;
+  text-align:center;
+}
     .dot{
       width:14px;
       height:14px;
