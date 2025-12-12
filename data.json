@@ -10,13 +10,12 @@
         { "hive": 4, "side": "right", "health": "green" },
         { "hive": 5, "side": "left",  "health": "red" },
         { "hive": 6, "side": "right", "health": "green" }
-      },
+      ],
       "frames": {
         "1": [
-          { "type": "empty",   "issue": "ok",    "queen": false },
-          { "type": "partial", "issue": "ok",    "queen": false },
-          { "type": "brood",   "issue": "ok",    "queen": true  }
-          /* pad to 18 frames */
+          { "type": "empty",   "issue": "ok" },
+          { "type": "partial", "issue": "ok" },
+          { "type": "brood",   "queen": true, "issue": "ok" }
         ]
       }
     }
