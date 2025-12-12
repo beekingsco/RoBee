@@ -1,106 +1,138 @@
-<!-- trailer.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RoBee Trailer</title>
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap">
+
   <style>
+    :root{
+      --bg:#121212;
+      --panel:#1e1e1e;
+      --panelDark:#1a1a1a;
+      --panelHover:#2a2a2a;
+      --text:#f4f4f4;
+      --border:#ffffff33;
+      --copper:#B87333;
+      --green:#2ecc71;
+      --yellow:#f1c40f;
+      --red:#e74c3c;
+    }
+
     body{
       margin:0;
       font-family:'Roboto Condensed',sans-serif;
-      background:#121212;
-      color:#f4f4f4;
+      background:var(--bg);
+      color:var(--text);
     }
+
     header{
-      background:#1e1e1e;
+      background:var(--panel);
       padding:12px;
       text-align:center;
       border-bottom:2px solid rgba(184,115,51,.7);
     }
+
     header img{
       width:50%;
       max-width:260px;
       height:auto;
     }
+
     main{
       padding:20px;
-      max-width:900px;
+      max-width:1000px;
       margin:0 auto;
     }
+
     .back{
       display:inline-block;
-      margin-bottom:14px;
-      color:#B87333;
+      margin-bottom:16px;
+      color:var(--copper);
       text-decoration:none;
       font-size:.9em;
     }
-    .section{
-      background:#1e1e1e;
-      border:1px solid #ffffff33;
-      border-radius:12px;
-      padding:16px;
-      margin-bottom:16px;
+
+    h1{
+      margin-bottom:4px;
     }
+
+    .code{
+      opacity:.8;
+      letter-spacing:.6px;
+      margin-bottom:20px;
+    }
+
+    .section{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:18px;
+    }
+
     .hives{
-  display:grid;
-  grid-template-columns: 1fr 80px 1fr; /* left | robot | right */
-  gap:16px;
-  align-items:start;
-}
+      display:grid;
+      grid-template-columns: 1fr 90px 1fr;
+      gap:18px;
+      align-items:start;
+    }
 
-.hive-column{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
+    .hive-column{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
 
-.hive{
-  background:#2a2a2a;
-  border-radius:10px;
-  padding:18px;
-  text-align:center;
-  min-height:110px;
-}
+    .hive{
+      background:var(--panelHover);
+      border-radius:12px;
+      padding:18px;
+      text-align:center;
+      min-height:120px;
+    }
 
-.robot-column{
-  display:grid;
-  grid-template-rows: repeat(54, 1fr);
-  gap:2px;
-  background:#1a1a1a;
-  border-radius:10px;
-  padding:6px;
-}
+    .hive-title{
+      font-weight:700;
+      margin-bottom:8px;
+    }
 
-.robot-row{
-  height:6px;
-  background:transparent;
-  border-radius:3px;
-}
-
-/* ACTIVE FRAME (future state) */
-.robot-row.active{
-  background:#B87333;
-}
     .dot{
       width:14px;
       height:14px;
       border-radius:50%;
       display:inline-block;
-      margin-top:8px;
+      border:1px solid rgba(255,255,255,.18);
+      margin-top:6px;
     }
-    .green{background:#2ecc71}
-    .yellow{background:#f1c40f}
-    .red{background:#e74c3c}
+
+    .green{background:var(--green)}
+    .yellow{background:var(--yellow)}
+    .red{background:var(--red)}
+
+    .robot-column{
+      background:var(--panelDark);
+      border-radius:12px;
+      padding:8px;
+      display:grid;
+      grid-template-rows: repeat(54, 1fr);
+      gap:2px;
+    }
+
+    .robot-row{
+      height:6px;
+      background:transparent;
+      border-radius:3px;
+    }
+
+    .robot-row.active{
+      background:var(--copper);
+    }
   </style>
 </head>
+
 <body>
-  <script>
-  // mock: light up a single frame position
-  const rows = document.querySelectorAll(".robot-row");
-  rows[22]?.classList.add("active");
-</script>
   <header>
     <img src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png" alt="RoBee Logo">
   </header>
@@ -109,63 +141,79 @@
     <a href="index.html" class="back">← Back to trailers</a>
 
     <h1 id="trailerTitle"></h1>
-    <p id="trailerCode"></p>
+    <div id="trailerCode" class="code"></div>
 
     <div class="section">
-  <h2>Hive Status</h2>
+      <div class="hives">
+        <!-- LEFT HIVES -->
+        <div class="hive-column" id="leftHives"></div>
 
-  <div class="hives">
-    <!-- LEFT COLUMN -->
-    <div class="hive-column">
-      <div class="hive">Hive 1</div>
-      <div class="hive">Hive 3</div>
-      <div class="hive">Hive 5</div>
-    </div>
+        <!-- ROBOT TRACK -->
+        <div class="robot-column" id="robotTrack"></div>
 
-    <!-- CENTER COLUMN (ROBOT TRACK) -->
-    <div class="robot-column">
-      <!-- 54 rows total (18 per hive) -->
-      <div class="robot-row"></div>
-      <div class="robot-row"></div>
-      <div class="robot-row"></div>
-      <!-- … repeat until 54 rows … -->
+        <!-- RIGHT HIVES -->
+        <div class="hive-column" id="rightHives"></div>
+      </div>
     </div>
-
-    <!-- RIGHT COLUMN -->
-    <div class="hive-column">
-      <div class="hive">Hive 2</div>
-      <div class="hive">Hive 4</div>
-      <div class="hive">Hive 6</div>
-    </div>
-  </div>
-</div>
   </main>
 
   <script>
-    const trailers={
-      "TRLR-01":{
-        name:"Trailer 1",
-        code:"ABC123XYZ987",
-        hives:["green","green","green","green","green","green"]
+    const trailers = {
+      "TRLR-01": {
+        name: "Trailer 1",
+        code: "ABC123XYZ987",
+        hives: [
+          {name:"Hive 1", status:"green"},
+          {name:"Hive 2", status:"green"},
+          {name:"Hive 3", status:"green"},
+          {name:"Hive 4", status:"green"},
+          {name:"Hive 5", status:"green"},
+          {name:"Hive 6", status:"green"}
+        ]
       },
-      "TRLR-02":{
-        name:"Trailer 2",
-        code:"K9Q4M2Z8T1XR",
-        hives:["green","yellow","green","green","green","green"]
+      "TRLR-02": {
+        name: "Trailer 2",
+        code: "K9Q4M2Z8T1XR",
+        hives: [
+          {name:"Hive 1", status:"green"},
+          {name:"Hive 2", status:"yellow"},
+          {name:"Hive 3", status:"green"},
+          {name:"Hive 4", status:"green"},
+          {name:"Hive 5", status:"green"},
+          {name:"Hive 6", status:"green"}
+        ]
       }
     };
-    const id=new URLSearchParams(window.location.search).get("id");
-    const trailer=trailers[id];
+
+    const id = new URLSearchParams(window.location.search).get("id");
+    const trailer = trailers[id];
+
     if(trailer){
-      document.getElementById("trailerTitle").textContent=trailer.name;
-      document.getElementById("trailerCode").textContent="Registration: "+trailer.code;
-      const grid=document.getElementById("hiveGrid");
-      trailer.hives.forEach((s,i)=>{
-        const d=document.createElement("div");
-        d.className="hive";
-        d.innerHTML=`Hive ${i+1}<br><span class="dot ${s}"></span>`;
-        grid.appendChild(d);
+      document.getElementById("trailerTitle").textContent = trailer.name;
+      document.getElementById("trailerCode").textContent = "Registration: " + trailer.code;
+
+      const left = document.getElementById("leftHives");
+      const right = document.getElementById("rightHives");
+
+      trailer.hives.forEach((hive, i) => {
+        const div = document.createElement("div");
+        div.className = "hive";
+        div.innerHTML = `
+          <div class="hive-title">${hive.name}</div>
+          <span class="dot ${hive.status}"></span>
+        `;
+        (i % 2 === 0 ? left : right).appendChild(div);
       });
+
+      const track = document.getElementById("robotTrack");
+      for(let i=0;i<54;i++){
+        const row = document.createElement("div");
+        row.className = "robot-row";
+        track.appendChild(row);
+      }
+
+      // mock active frame
+      document.querySelectorAll(".robot-row")[22]?.classList.add("active");
     }
   </script>
 </body>
