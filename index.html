@@ -92,4 +92,77 @@
 
     .trailer-code {
       margin-top: 6px;
-      font
+      font-size: 0.8em;
+      opacity: 0.8;
+      letter-spacing: 0.6px;
+    }
+
+    .hive-status {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      gap: 6px;
+      min-width: 120px;
+    }
+
+    .dot {
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .green { background-color: #2ecc71; }
+    .yellow { background-color: #f1c40f; }
+    .red { background-color: #e74c3c; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img
+      src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png"
+      alt="RoBee Logo"
+    />
+  </header>
+
+  <main>
+    <h1>Welcome to RoBee</h1>
+    <p>This is your app interface. We'll add more here soon!</p>
+
+    <div class="trailer-list">
+      <a href="#" class="trailer">
+        <div class="trailer-info">
+          <span class="trailer-name">Trailer 1</span>
+          <span class="trailer-code">ABC123XYZ987</span>
+        </div>
+        <div class="hive-status">
+          <span class="dot green"></span>
+          <span class="dot green"></span>
+          <span class="dot green"></span>
+          <span class="dot green"></span>
+          <span class="dot green"></span>
+          <span class="dot green"></span>
+        </div>
+      </a>
+
+      <a href="#" class="trailer">
+        <div class="trailer-info">
+          <span class="trailer-name">Trailer 2</span>
+          <span class="trailer-code">K9Q4M2Z8T1XR</span>
+        </div>
+        <div class="hive-status">
+          <span class="dot green"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="dot green"></span>
+          <span class="dot green"></span>
+          <span class="dot green"></span>
+        </div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
