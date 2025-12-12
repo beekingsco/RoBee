@@ -1,141 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RoBee UI</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap">
-    <style>
-        body {
-            font-family: 'Roboto Condensed', sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            height: 100vh;
-            background-color: #121212; /* Dark gray background */
-            color: #f4f4f4; /* Light text for contrast */
-        }
-        header {
-            background-color: #1e1e1e;
-            color: white;
-            padding: 10px;
-            width: 100%;
-            text-align: center;
-        }
-        header img {
-            max-height: 80px;
-        }
-        main {
-            padding: 20px;
-            text-align: center;
-        }
-        .trailer-list {
-            margin-top: 20px;
-            text-align: left;
-        }
-       .trailer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    text-decoration: none;
-    color: inherit;
-    background-color: #1e1e1e;
-    border: 1px solid #ffffff33;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 15px;
-    transition: background-color 0.2s;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoBee UI</title>
 
-.trailer-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap">
 
-.trailer-name {
-    font-size: 1.2em; /* Larger font for the name */
-}
+  <style>
+    :root{
+      --bg: #121212;
+      --panel: #1e1e1e;
+      --panelHover: #2a2a2a;
+      --text: #f4f4f4;
+      --border: #ffffff33;
+      --copper: #B87333; /* copper accent */
+    }
 
-.trailer-code {
-    font-size: 0.75em; /* Three-quarters size for the code */
-    opacity: 0.8; /* Slightly faded to distinguish it */
-}
-        .hive-status {
-            margin-left: 20px;
-        }
-        .dot {
-            height: 15px;
-            width: 15px;
-            border-radius: 50%;
-            display: inline-block;
-            margin: 0 3px;
-        }
-        .green { background-color: green; }
-        .yellow { background-color: yellow; }
-        .red { background-color: red; }
-        .trailer-list {
-    margin-top: 20px;
-}
+    body {
+      font-family: 'Roboto Condensed', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+    }
 
-.trailer {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color: inherit;
-    background-color: #1e1e1e; /* Slightly lighter dark gray */
-    border: 1px solid #ffffff33; /* Light white border with transparency */
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 15px;
-    transition: background-color 0.2s;
-}
+    header {
+      background-color: var(--panel);
+      padding: 12px 16px;
+      text-align: center;
+      border-bottom: 2px solid rgba(184, 115, 51, 0.7); /* light copper line */
+    }
 
-.trailer:hover {
-    background-color: #2a2a2a; /* Slightly darker on hover */
-}
+    header img {
+      display: inline-block;
+      max-height: 80px;
+      width: 50%;           /* half the width */
+      max-width: 260px;     /* keeps it from getting huge on desktop */
+      height: auto;
+    }
 
-.hive-status {
-    margin-left: 20px;
-}
+    main {
+      padding: 22px 16px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
 
-    </style>
-</head>
-<body>
-    <header>
-        <img src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png" alt="RoBee Logo">
-    </header>
-    <main>
-        <h1>Welcome to RoBee</h1>
-        <p>This is your app interface. We'll add more here soon!</p>
-        
-        <div class="trailer-list">
-    <a href="#" class="trailer">
-        <div class="trailer-info">
-            <span class="trailer-name">Trailer 1</span>
-            <span class="trailer-code">ABC123XYZ987</span>
-        </div>
-        <div class="hive-status">
-            <span class="dot green"></span>
-            <span class="dot green"></span>
-            <span class="dot green"></span>
-            <span class="dot green"></span>
-            <span class="dot green"></span>
-            <span class="dot green"></span>
-        </div>
-    </a>
-    <!-- Repeat for other trailers -->
-</div>
-    </a>
-    <!-- Add more trailers as needed -->
-</div>
+    .trailer-list {
+      margin-top: 18px;
+      text-align: left;
+    }
 
-            </div>
-            <!-- Add more trailers as needed -->
-        </div>
-    </main>
-</body>
-</html>
+    .trailer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.08s;
+    }
+
+    .trailer:hover {
+      background-color: var(--panelHover);
+      border-color: rgba(184, 115, 51, 0.55); /* copper-y hover hint */
+    }
+
+    .trailer:active {
+      transform: translateY(1px);
+    }
+
+    .trailer-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.1;
+    }
+
+    .trailer-name {
+      font-size: 1.25em;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .trailer-code {
+      margin-top: 6px;
+      font
