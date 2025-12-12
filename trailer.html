@@ -127,75 +127,6 @@
     .yellow{background:var(--yellow)}
     .red{background:var(--red)}
 
-    /* Center column container */
-    .center-col{
-      display:flex;
-      flex-direction:column;
-      gap:12px;
-    }
-
-    /* Inspection Bay card */
-    .inspection-bay{
-      background:var(--panelDark);
-      border:1px solid var(--border);
-      border-radius:12px;
-      padding:12px 10px;
-      text-align:center;
-    }
-
-    .inspection-title{
-      font-weight:700;
-      letter-spacing:.4px;
-      margin-bottom:6px;
-      color:var(--copper);
-    }
-
-    .inspection-location{
-      font-size:.95em;
-      font-weight:700;
-      letter-spacing:.6px;
-      margin-bottom:8px;
-    }
-
-    .inspection-meta{
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      gap:8px;
-      opacity:.9;
-      font-size:.85em;
-    }
-
-    .chip{
-      padding:3px 8px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.14);
-      background:rgba(255,255,255,.04);
-    }
-
-    .chip.brood{ border-color:rgba(217,160,102,.65); }
-    .chip.honey{ border-color:rgba(184,115,51,.65); }
-    .chip.partial{ border-color:rgba(217,160,102,.45); }
-    .chip.empty{ border-color:rgba(255,255,255,.10); }
-
-    .status-dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      display:inline-block;
-      border:1px solid rgba(255,255,255,.12);
-    }
-    .ok{ background:var(--ok); }
-    .warn{ background:var(--warn); }
-    .danger{ background:var(--danger); }
-
-    .queen-mini{
-      width:16px;
-      height:auto;
-      opacity:.95;
-      transform:translateY(1px);
-    }
-
     /* Robot track */
     .robot-column{
       background:var(--panelDark);
@@ -272,14 +203,7 @@
       <div class="hives">
         <div class="hive-column" id="leftHives"></div>
 
-        <div class="center-col">
-          <div class="inspection-bay" id="inspectionBay">
-            <div class="inspection-title">Inspection Bay</div>
-            <div class="inspection-location" id="inspectLoc">—</div>
-            <div class="inspection-meta" id="inspectMeta" style="display:none;"></div>
-          </div>
-          <div class="robot-column" id="robotTrack"></div>
-        </div>
+        <div class="robot-column" id="robotTrack"></div>
 
         <div class="hive-column" id="rightHives"></div>
       </div>
@@ -297,9 +221,6 @@
     const left = document.getElementById("leftHives");
     const right = document.getElementById("rightHives");
     const track = document.getElementById("robotTrack");
-
-    const queenIconUrl =
-      "https://statics.myclickfunnels.com/workspace/JngmDj/image/19676981/file/aa7121acd9a1674ff6de5431c916fb96.png";
 
     function hiveCard(trailerId, hiveNum, health){
       const link = document.createElement("a");
@@ -373,6 +294,10 @@
         const side = columns.left.includes(activeHive) ? "left" : "right";
         activeRow.classList.add("active", side === "right" ? "arrow-right" : "arrow-left");
         activeRow.dataset.location = locKey;
+        activeRow.style.cursor = "pointer";
+        activeRow.addEventListener("click", () => {
+          window.location.href = `frame.html?trailer=${id}&hive=${activeHive}&frame=${activeFrame}`;
+        });
       }
 
       // Render Inspection Bay (center) using JSON + frame data
