@@ -139,23 +139,29 @@
       white-space:nowrap;
     }
 
-    .robot-row.arrow-left::after{
-      content:"←";
-      position:absolute;
-      left:-16px;
-      top:-6px;
-      color:var(--copper);
-      font-size:16px;
-    }
+.robot-row.arrow-left::after{
+  content:"";
+  position:absolute;
+  left:-14px;
+  top:-2px;
+  width:0;
+  height:0;
+  border-top:6px solid transparent;
+  border-bottom:6px solid transparent;
+  border-right:10px solid var(--copper);
+}
 
-    .robot-row.arrow-right::after{
-      content:"→";
-      position:absolute;
-      right:-16px;
-      top:-6px;
-      color:var(--copper);
-      font-size:16px;
-    }
+.robot-row.arrow-right::after{
+  content:"";
+  position:absolute;
+  right:-14px;
+  top:-2px;
+  width:0;
+  height:0;
+  border-top:6px solid transparent;
+  border-bottom:6px solid transparent;
+  border-left:10px solid var(--copper);
+}
   </style>
 </head>
 
