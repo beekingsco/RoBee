@@ -3,78 +3,192 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>RoBee – Frames Library</title>
+  <title>RoBee – Frame Library</title>
   <style>
     :root{
-      --bg:#0b0c0f;
-      --card:#12141a;
-      --card2:#0f1116;
-      --text:#e8e8ea;
-      --muted:#9aa3ad;
+      --bg0:#07080b;
+      --bg1:#0b0d12;
+      --panel:#10131a;
+      --panel2:#0f1218;
+      --panel3:#0c0f15;
+      --text:#e9ecf2;
+      --muted:#a2abb6;
+      --line:#1f2530;
+
       --copper:#b87333;
-      --line:#232833;
+      --copper2:#d18b45;
+      --copperGlow: rgba(184,115,51,.22);
+
       --green:#2ecc71;
       --yellow:#f1c40f;
       --red:#e74c3c;
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius:16px;
+
+      --radius:18px;
+      --radius2:14px;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --shadow2: 0 10px 30px rgba(0,0,0,.38);
+
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
     }
-    *{box-sizing:border-box}
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
     body{
       margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(1200px 600px at 20% -10%, rgba(184,115,51,.16), transparent 60%),
-                  radial-gradient(900px 500px at 100% 0%, rgba(184,115,51,.10), transparent 55%),
-                  var(--bg);
-      color:var(--text);
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(900px 600px at 12% -10%, rgba(184,115,51,.14), transparent 62%),
+        radial-gradient(900px 600px at 100% 0%, rgba(184,115,51,.10), transparent 60%),
+        radial-gradient(800px 520px at 85% 110%, rgba(184,115,51,.06), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
     }
+
+    /* ===== Top Bar ===== */
     header{
-      padding:20px 18px 10px;
-      border-bottom:1px solid var(--line);
       position: sticky;
       top: 0;
-      backdrop-filter: blur(10px);
-      background: rgba(11,12,15,0.75);
-      z-index: 10;
+      z-index: 50;
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid rgba(31,37,48,.9);
+      background: rgba(7,8,11,.62);
+      backdrop-filter: blur(12px);
     }
-    .title-row{
+
+    .top{
+      max-width: 1240px;
+      margin: 0 auto;
       display:flex;
-      gap:12px;
-      align-items:center;
+      align-items:flex-start;
       justify-content:space-between;
-      flex-wrap:wrap;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    h1{
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      min-width: 260px;
+    }
+    .brand h1{
       margin:0;
-      font-size:18px;
-      letter-spacing:.2px;
+      font-size: 16px;
+      letter-spacing: .3px;
+      font-weight: 700;
+      display:flex;
+      align-items:center;
+      gap:10px;
     }
-    .sub{
-      margin-top:6px;
-      color:var(--muted);
-      font-size:12px;
+    .brand h1 .mark{
+      width:10px;
+      height:10px;
+      border-radius: 50%;
+      background: var(--copper);
+      box-shadow: 0 0 0 6px rgba(184,115,51,.10);
     }
+    .brand .sub{
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .controls{
       display:flex;
-      gap:10px;
-      flex-wrap:wrap;
+      gap: 10px;
+      flex-wrap: wrap;
       align-items:center;
+      justify-content:flex-end;
     }
-    select, button{
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 12px;
+
+    .pill{
+      display:flex;
+      align-items:center;
+      gap: 8px;
       padding: 9px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,37,48,.95);
+      background: linear-gradient(180deg, rgba(16,19,26,.82), rgba(12,15,21,.82));
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+
+    label{
+      font-size: 12px;
+      color: var(--muted);
+      user-select:none;
+      white-space:nowrap;
+    }
+
+    select, button{
+      font-family: var(--font);
       font-size: 13px;
+      color: var(--text);
+      border: 1px solid rgba(31,37,48,.95);
+      background: rgba(10,12,17,.65);
+      border-radius: 999px;
+      padding: 9px 12px;
       outline: none;
     }
+
+    select{
+      padding-right: 34px;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, rgba(233,236,242,.85) 50%),
+        linear-gradient(135deg, rgba(233,236,242,.85) 50%, transparent 50%),
+        linear-gradient(to right, transparent, transparent);
+      background-position:
+        calc(100% - 18px) 55%,
+        calc(100% - 12px) 55%,
+        100% 0;
+      background-size:
+        6px 6px,
+        6px 6px,
+        2.5em 2.5em;
+      background-repeat: no-repeat;
+    }
+
     button{
       cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
     }
-    button:hover{ border-color: rgba(184,115,51,.55); }
-    main{ padding: 16px 18px 28px; max-width: 1200px; margin: 0 auto; }
+    button:hover{
+      border-color: rgba(184,115,51,.55);
+      box-shadow: 0 0 0 4px rgba(184,115,51,.10);
+      transform: translateY(-1px);
+    }
+    button:active{ transform: translateY(0px); }
 
+    .btn-primary{
+      border-color: rgba(184,115,51,.55);
+      background: linear-gradient(180deg, rgba(184,115,51,.25), rgba(184,115,51,.10));
+    }
+
+    /* ===== Page ===== */
+    main{
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 18px 28px;
+    }
+
+    .hint{
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hint code{
+      color: rgba(233,236,242,.92);
+      background: rgba(16,19,26,.55);
+      border: 1px solid rgba(31,37,48,.95);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* ===== Frame Cards ===== */
     .grid{
       display:grid;
       grid-template-columns: 1fr;
@@ -83,34 +197,46 @@
     }
 
     .frame-card{
-      background: linear-gradient(180deg, rgba(184,115,51,.06), transparent 35%), var(--card2);
-      border: 1px solid var(--line);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      border: 1px solid rgba(31,37,48,.95);
       overflow: hidden;
+      background:
+        radial-gradient(900px 240px at 10% 0%, rgba(184,115,51,.10), transparent 55%),
+        linear-gradient(180deg, rgba(16,19,26,.88), rgba(12,15,21,.88));
+      box-shadow: var(--shadow2);
+      position: relative;
     }
+
+    .frame-card.active{
+      border-color: rgba(184,115,51,.7);
+      box-shadow: 0 0 0 1px rgba(184,115,51,.15), 0 24px 70px rgba(0,0,0,.52);
+    }
+    .frame-card.active::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      pointer-events:none;
+      border-radius: calc(var(--radius) + 2px);
+      box-shadow: 0 0 0 1px rgba(184,115,51,.08), 0 0 40px rgba(184,115,51,.10);
+    }
+
     .frame-head{
       display:flex;
       align-items:center;
       justify-content:space-between;
+      gap: 12px;
       padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-      gap: 10px;
+      border-bottom: 1px solid rgba(31,37,48,.95);
     }
-    .left-head{
+
+    .head-left{
       display:flex;
       align-items:center;
       gap: 10px;
-      min-width: 220px;
+      min-width: 240px;
+      flex-wrap: wrap;
     }
-    .badge{
-      font-size: 12px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(184,115,51,.45);
-      background: rgba(184,115,51,.10);
-      color: var(--text);
-    }
+
     .dot{
       width:10px;height:10px;border-radius:50%;
       border: 1px solid rgba(255,255,255,.15);
@@ -120,35 +246,54 @@
     .dot.yellow{ background: var(--yellow); }
     .dot.red{ background: var(--red); }
 
-    .summary{
-      color: var(--muted);
+    .chip{
       font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,37,48,.95);
+      background: rgba(10,12,17,.45);
+      color: rgba(233,236,242,.92);
+      white-space: nowrap;
+    }
+    .chip.copper{
+      border-color: rgba(184,115,51,.55);
+      background: rgba(184,115,51,.12);
+    }
+
+    .head-right{
       display:flex;
       align-items:center;
-      gap: 10px;
-      flex-wrap:wrap;
+      gap: 12px;
+      flex-wrap: wrap;
       justify-content:flex-end;
+      color: var(--muted);
+      font-size: 12px;
       text-align:right;
     }
-    .summary b{ color: var(--text); font-weight: 600; }
-    .inspection{
-      border-left: 3px solid var(--copper);
+    .head-right b{
+      color: var(--text);
+      font-weight: 700;
     }
 
     .frame-body{
+      padding: 12px;
       display:grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 12px;
+      gap: 12px;
     }
+
+    /* ===== Side Panels ===== */
     .panel{
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(31,37,48,.95);
       overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(16,19,26,.72), rgba(12,15,21,.72));
+      box-shadow: var(--shadow);
       position: relative;
-      min-height: 190px;
+      min-height: 240px;
     }
+
     .panel .label{
       position:absolute;
       top:10px; left:10px;
@@ -157,67 +302,92 @@
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,.12);
       background: rgba(0,0,0,.35);
-      color: var(--text);
-      z-index:2;
+      color: rgba(233,236,242,.95);
+      z-index: 2;
     }
+
     .panel img{
       width:100%;
-      height: 210px;
+      height: 220px;
       object-fit: cover;
       display:block;
-      filter: contrast(1.05) saturate(1.02);
-      background: #0a0b0e;
+      background: #07080b;
+      filter: contrast(1.06) saturate(1.03);
     }
-    .panel .meta{
-      padding: 10px 10px 12px;
-      font-size: 12px;
+
+    .placeholder{
+      height: 220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 16px;
       color: var(--muted);
+      font-size: 12px;
+      background:
+        radial-gradient(420px 220px at 20% 10%, rgba(184,115,51,.10), transparent 55%),
+        linear-gradient(180deg, rgba(12,15,21,.8), rgba(8,10,14,.9));
+    }
+    .placeholder code{
+      color: rgba(233,236,242,.92);
+      background: rgba(16,19,26,.55);
+      border: 1px solid rgba(31,37,48,.95);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .meta{
+      padding: 10px 10px 12px;
+      border-top: 1px solid rgba(31,37,48,.95);
       display:flex;
       flex-wrap:wrap;
-      gap: 10px 14px;
-      border-top: 1px solid var(--line);
+      gap: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
     }
     .kv{
       display:flex;
-      gap:6px;
+      gap: 6px;
       align-items:baseline;
       white-space:nowrap;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,37,48,.9);
+      background: rgba(10,12,17,.35);
     }
-    .kv span{ color: var(--text); font-weight: 600; }
-
-    .warn{
-      color: var(--yellow);
-      font-weight: 600;
-    }
-    .danger{
-      color: var(--red);
+    .kv span{
+      color: rgba(233,236,242,.95);
       font-weight: 700;
     }
 
-    .foot{
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 860px){
+    /* ===== Responsive ===== */
+    @media (max-width: 900px){
       .frame-body{ grid-template-columns: 1fr; }
-      .left-head{ min-width: unset; }
-      .summary{ text-align:left; justify-content:flex-start; }
+      .head-left{ min-width: unset; }
+      .head-right{ justify-content:flex-start; text-align:left; }
     }
   </style>
 </head>
+
 <body>
 <header>
-  <div class="title-row">
-    <div>
-      <h1>RoBee Frames Library</h1>
+  <div class="top">
+    <div class="brand">
+      <h1><span class="mark"></span>RoBee Frame Library</h1>
       <div class="sub" id="status">Loading frames_index.json…</div>
     </div>
+
     <div class="controls">
-      <select id="trailerSelect" title="Trailer"></select>
-      <select id="hiveSelect" title="Hive"></select>
-      <button id="jumpInspectionBtn" type="button">Jump to Active Inspection</button>
+      <div class="pill">
+        <label for="trailerSelect">Trailer</label>
+        <select id="trailerSelect"></select>
+      </div>
+
+      <div class="pill">
+        <label for="hiveSelect">Hive</label>
+        <select id="hiveSelect"></select>
+      </div>
+
+      <button id="jumpInspectionBtn" class="btn-primary" type="button">Active Inspection</button>
       <button id="reloadBtn" type="button">Reload</button>
     </div>
   </div>
@@ -225,14 +395,15 @@
 
 <main>
   <div class="grid" id="grid"></div>
-  <div class="foot">
-    Tip: This page reads <code>frames_index.json</code> directly and does not affect your existing UI pages.
+
+  <div class="hint">
+    <div>Reading <code>frames_index.json</code> directly (POC-safe; does not change your other pages).</div>
+    <div>Tip: set <code>asset_base_url</code> to your image folder root.</div>
   </div>
 </main>
 
 <script>
   // ======= CONFIG =======
-  // Update these if your file lives elsewhere
   const FRAMES_INDEX_URL = 'frames_index.json';
 
   // ======= HELPERS =======
@@ -263,9 +434,6 @@
   }
 
   function getActiveInspection(data){
-    // Supports either:
-    // - data.currentInspection (new schema)
-    // - data.trailers[].activeInspection (fallback if you adapt later)
     return data.currentInspection || null;
   }
 
@@ -276,12 +444,13 @@
 
     const trailer = (data.trailers || []).find(t => t.trailer_id === trailerId);
     if(!trailer){
-      grid.innerHTML = `<div class="sub">No trailer found for ${trailerId}</div>`;
+      grid.innerHTML = `<div style="color:var(--muted);font-size:12px;">No trailer found for ${trailerId}</div>`;
       return;
     }
+
     const hive = (trailer.hives || []).find(h => String(h.hive_id) === String(hiveId));
     if(!hive){
-      grid.innerHTML = `<div class="sub">No hive found for Hive ${hiveId}</div>`;
+      grid.innerHTML = `<div style="color:var(--muted);font-size:12px;">No hive found for Hive ${hiveId}</div>`;
       return;
     }
 
@@ -297,24 +466,24 @@
       const key = `${trailerId}-${hiveId}-${frameNum}`;
       const isActive = (activeKey && key === activeKey);
 
-      const card = document.createElement('div');
-      card.className = `frame-card ${isActive ? 'inspection' : ''}`;
-      card.id = `frame-${frameNum}`;
-
       const status = (roll.dot_status || 'green');
       const attention = (typeof roll.attention_score === 'number') ? roll.attention_score : null;
 
+      const card = document.createElement('div');
+      card.className = `frame-card ${isActive ? 'active' : ''}`;
+      card.id = `frame-${frameNum}`;
+
       card.innerHTML = `
         <div class="frame-head">
-          <div class="left-head">
+          <div class="head-left">
             <div class="dot ${dotClass(status)}" title="Status: ${status}"></div>
-            <div class="badge">Frame ${String(frameNum).padStart(2,'0')}</div>
-            ${isActive ? `<div class="badge">Active Inspection</div>` : ``}
+            <div class="chip">Frame ${String(frameNum).padStart(2,'0')}</div>
+            ${isActive ? `<div class="chip copper">Active Inspection</div>` : ``}
           </div>
-          <div class="summary">
+          <div class="head-right">
             ${summary ? `<span>${summary}</span>` : `<span>No rollup summary</span>`}
-            ${attention !== null ? `<span>Attention: <b>${attention}</b></span>` : ``}
-            ${roll.queen_likelihood ? `<span>Queen: <b>${roll.queen_likelihood}</b></span>` : ``}
+            ${attention !== null ? `<span>Attention <b>${attention}</b></span>` : ``}
+            ${roll.queen_likelihood ? `<span>Queen <b>${roll.queen_likelihood}</b></span>` : ``}
           </div>
         </div>
         <div class="frame-body">
@@ -328,7 +497,7 @@
   }
 
   function renderSidePanel(base, frame, side){
-    // Accept either "latest" or "sides" naming (future-proof)
+    // Accept either "latest" or "sides" (future-proof)
     const node = (frame.latest && frame.latest[side]) || (frame.sides && frame.sides[side]) || null;
     const imgRel = node?.image_path || node?.image || '';
     const imgUrl = buildImgUrl(base, imgRel);
@@ -345,9 +514,12 @@
     const capturedAt = node?.captured_at || node?.capturedAt || '';
 
     const placeholder = `
-      <div style="padding:18px;color:var(--muted);font-size:12px;">
-        No image for Side ${side} yet.<br>
-        Add: <code>${side}.jpg</code> at the expected path.
+      <div class="placeholder">
+        <div>
+          No image for Side ${side} yet.<br><br>
+          Expected path example:<br>
+          <code>.../frame_01/${side}.jpg</code>
+        </div>
       </div>`;
 
     return `
@@ -355,14 +527,14 @@
         <div class="label">Side ${side}</div>
         ${imgUrl ? `<img src="${imgUrl}" alt="Frame side ${side}">` : placeholder}
         <div class="meta">
-          ${brood !== null ? `<div class="kv">Brood:<span>${brood}%</span></div>` : ``}
-          ${capped !== null ? `<div class="kv">Capped:<span>${capped}%</span></div>` : ``}
-          ${honey !== null ? `<div class="kv">Honey:<span>${honey}%</span></div>` : ``}
-          ${pollen !== null ? `<div class="kv">Pollen:<span>${pollen}%</span></div>` : ``}
-          ${drawn !== null ? `<div class="kv">Drawn:<span>${drawn}%</span></div>` : ``}
-          ${conf !== null ? `<div class="kv">Conf:<span>${conf.toFixed(2)}</span></div>` : ``}
-          ${capturedAt ? `<div class="kv">Captured:<span>${capturedAt}</span></div>` : ``}
-          ${flags.length ? `<div class="kv">Flags:<span>${flags.join(', ')}</span></div>` : ``}
+          ${brood !== null ? `<div class="kv">Brood <span>${brood}%</span></div>` : ``}
+          ${capped !== null ? `<div class="kv">Capped <span>${capped}%</span></div>` : ``}
+          ${honey !== null ? `<div class="kv">Honey <span>${honey}%</span></div>` : ``}
+          ${pollen !== null ? `<div class="kv">Pollen <span>${pollen}%</span></div>` : ``}
+          ${drawn !== null ? `<div class="kv">Drawn <span>${drawn}%</span></div>` : ``}
+          ${conf !== null ? `<div class="kv">Conf <span>${conf.toFixed(2)}</span></div>` : ``}
+          ${capturedAt ? `<div class="kv">Captured <span>${capturedAt}</span></div>` : ``}
+          ${flags.length ? `<div class="kv">Flags <span>${flags.join(', ')}</span></div>` : ``}
         </div>
       </div>
     `;
@@ -398,7 +570,6 @@
       trailerSel.appendChild(createOption(t.trailer_id, t.name || t.trailer_id));
     }
 
-    // Default selection: active inspection trailer/hive if present; else first trailer/hive
     const active = getActiveInspection(data);
     const defaultTrailer = active?.trailer_id || data.trailers[0]?.trailer_id;
     trailerSel.value = defaultTrailer;
@@ -409,7 +580,10 @@
       hiveSel.appendChild(createOption(String(h.hive_id), `Hive ${h.hive_id}`));
     }
 
-    const defaultHive = (active && active.trailer_id === defaultTrailer) ? String(active.hive_id) : String((t?.hives || [])[0]?.hive_id || 1);
+    const defaultHive = (active && active.trailer_id === defaultTrailer)
+      ? String(active.hive_id)
+      : String((t?.hives || [])[0]?.hive_id || 1);
+
     hiveSel.value = defaultHive;
 
     render(DATA, trailerSel.value, hiveSel.value);
@@ -432,24 +606,20 @@
 
     render(DATA, active.trailer_id, active.hive_id);
 
-    // Scroll to frame
     const el = document.getElementById(`frame-${active.frame_number}`);
     if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // Events
   document.getElementById('reloadBtn').addEventListener('click', async () => {
-    try{
-      await load();
-    }catch(err){
+    try{ await load(); }
+    catch(err){
       document.getElementById('status').textContent = err.message;
       console.error(err);
     }
   });
 
-  document.getElementById('jumpInspectionBtn').addEventListener('click', () => {
-    jumpToInspection();
-  });
+  document.getElementById('jumpInspectionBtn').addEventListener('click', () => jumpToInspection());
 
   document.getElementById('trailerSelect').addEventListener('change', () => {
     if(!DATA) return;
@@ -470,9 +640,8 @@
 
   // Boot
   (async () => {
-    try{
-      await load();
-    }catch(err){
+    try{ await load(); }
+    catch(err){
       document.getElementById('status').textContent = err.message;
       console.error(err);
     }
