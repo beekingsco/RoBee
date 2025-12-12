@@ -128,12 +128,21 @@
     .warn{ background:var(--warn); }
     .danger{ background:var(--danger); }
 
+    /* Queen icon base */
     .queen-icon{
       position:absolute;
       right:34px;
       width:14px;
       height:auto;
       opacity:0.85;
+      transition:transform .15s ease, width .15s ease;
+    }
+
+    /* Queen present emphasis */
+    .queen-present{
+      width:22px;
+      opacity:1;
+      transform:translateY(-1px);
     }
   </style>
 </head>
@@ -163,7 +172,6 @@
 
     document.getElementById("backLink").href = `trailer.html?id=${trailerId}`;
 
-    // Mock per-frame data (swap this later for live API data)
     const frames = [
       {type:"empty"},
       {type:"partial"},
@@ -193,11 +201,16 @@
     frames.forEach((f, i) => {
       const row = document.createElement("div");
       row.className = `frame ${f.type}`;
-      row.dataset.location = `H${String(hiveNumber).padStart(2,"0")}-F${String(i+1).padStart(2,"0")}`;
+      row.dataset.location =
+        `H${String(hiveNumber).padStart(2,"0")}-F${String(i+1).padStart(2,"0")}`;
 
       row.innerHTML = `
         <span class="frame-number">Frame ${i + 1}</span>
-        ${f.queen ? `<img class="queen-icon" src="${queenIconUrl}" alt="Queen">` : ""}
+        ${
+          f.queen
+            ? `<img class="queen-icon queen-present" src="${queenIconUrl}" alt="Queen">`
+            : ""
+        }
         <span class="status-dot ${f.issue || "ok"}"></span>
       `;
 
