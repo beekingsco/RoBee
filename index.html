@@ -36,11 +36,34 @@
             margin-top: 20px;
             text-align: left;
         }
-        .trailer {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-        }
+       .trailer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    background-color: #1e1e1e;
+    border: 1px solid #ffffff33;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: background-color 0.2s;
+}
+
+.trailer-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.trailer-name {
+    font-size: 1.2em; /* Larger font for the name */
+}
+
+.trailer-code {
+    font-size: 0.75em; /* Three-quarters size for the code */
+    opacity: 0.8; /* Slightly faded to distinguish it */
+}
         .hive-status {
             margin-left: 20px;
         }
@@ -91,7 +114,10 @@
         
         <div class="trailer-list">
     <a href="#" class="trailer">
-        <span>Trailer 1 (ABC123)</span>
+        <div class="trailer-info">
+            <span class="trailer-name">Trailer 1</span>
+            <span class="trailer-code">ABC123XYZ987</span>
+        </div>
         <div class="hive-status">
             <span class="dot green"></span>
             <span class="dot green"></span>
@@ -101,16 +127,8 @@
             <span class="dot green"></span>
         </div>
     </a>
-    <a href="#" class="trailer">
-        <span>Trailer 2 (XYZ789)</span>
-        <div class="hive-status">
-            <span class="dot green"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="dot green"></span>
-            <span class="dot green"></span>
-            <span class="dot green"></span>
-        </div>
+    <!-- Repeat for other trailers -->
+</div>
     </a>
     <!-- Add more trailers as needed -->
 </div>
