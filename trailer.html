@@ -45,16 +45,43 @@
     }
     .hives{
   display:grid;
-  grid-template-columns: repeat(2, 1fr); /* LEFT + RIGHT columns only */
-  gap:14px;
+  grid-template-columns: 1fr 80px 1fr; /* left | robot | right */
+  gap:16px;
+  align-items:start;
 }
 
-/* optional: keeps hive cards a little wider and cleaner */
+.hive-column{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
 .hive{
   background:#2a2a2a;
   border-radius:10px;
-  padding:16px;
+  padding:18px;
   text-align:center;
+  min-height:110px;
+}
+
+.robot-column{
+  display:grid;
+  grid-template-rows: repeat(54, 1fr);
+  gap:2px;
+  background:#1a1a1a;
+  border-radius:10px;
+  padding:6px;
+}
+
+.robot-row{
+  height:6px;
+  background:transparent;
+  border-radius:3px;
+}
+
+/* ACTIVE FRAME (future state) */
+.robot-row.active{
+  background:#B87333;
 }
     .dot{
       width:14px;
@@ -69,6 +96,11 @@
   </style>
 </head>
 <body>
+  <script>
+  // mock: light up a single frame position
+  const rows = document.querySelectorAll(".robot-row");
+  rows[22]?.classList.add("active");
+</script>
   <header>
     <img src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png" alt="RoBee Logo">
   </header>
@@ -80,9 +112,33 @@
     <p id="trailerCode"></p>
 
     <div class="section">
-      <h2>Hive Status</h2>
-      <div class="hives" id="hiveGrid"></div>
+  <h2>Hive Status</h2>
+
+  <div class="hives">
+    <!-- LEFT COLUMN -->
+    <div class="hive-column">
+      <div class="hive">Hive 1</div>
+      <div class="hive">Hive 3</div>
+      <div class="hive">Hive 5</div>
     </div>
+
+    <!-- CENTER COLUMN (ROBOT TRACK) -->
+    <div class="robot-column">
+      <!-- 54 rows total (18 per hive) -->
+      <div class="robot-row"></div>
+      <div class="robot-row"></div>
+      <div class="robot-row"></div>
+      <!-- … repeat until 54 rows … -->
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="hive-column">
+      <div class="hive">Hive 2</div>
+      <div class="hive">Hive 4</div>
+      <div class="hive">Hive 6</div>
+    </div>
+  </div>
+</div>
   </main>
 
   <script>
