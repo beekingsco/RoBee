@@ -299,6 +299,27 @@
           window.location.href = `frame.html?trailer=${id}&hive=${activeHive}&frame=${activeFrame}`;
         });
       }
+
+      // Render Inspection Bay (center) using JSON + frame data
+      const locText = `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
+      document.getElementById("inspectLoc").textContent = locText;
+
+      const framesForHive = trailer.frames?.[String(activeHive)] || [];
+      const frameObj = framesForHive[activeFrame - 1];
+
+      if (frameObj) {
+        const meta = document.getElementById("inspectMeta");
+        meta.style.display = "flex";
+
+        const type = (frameObj.type || "empty");
+        const issue = (frameObj.issue || "ok");
+
+        meta.innerHTML = `
+          <span class="chip ${type}">${type.toUpperCase()}</span>
+          <span class="status-dot ${issue}" title="${issue.toUpperCase()}"></span>
+          ${frameObj.queen ? `<img class="queen-mini" src="${queenIconUrl}" alt="Queen">` : ""}
+        `;
+      }
     }).catch(err => {
       console.error(err);
       document.getElementById("trailerTitle").textContent = "Trailer not found";
