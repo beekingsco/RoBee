@@ -54,6 +54,31 @@
         .green { background-color: green; }
         .yellow { background-color: yellow; }
         .red { background-color: red; }
+        .trailer-list {
+    margin-top: 20px;
+}
+
+.trailer {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    background-color: #1e1e1e; /* Slightly lighter dark gray */
+    border: 1px solid #ffffff33; /* Light white border with transparency */
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: background-color 0.2s;
+}
+
+.trailer:hover {
+    background-color: #2a2a2a; /* Slightly darker on hover */
+}
+
+.hive-status {
+    margin-left: 20px;
+}
+
     </style>
 </head>
 <body>
@@ -65,27 +90,31 @@
         <p>This is your app interface. We'll add more here soon!</p>
         
         <div class="trailer-list">
-            <div class="trailer">
-                <span>Trailer 1 (ABC123)</span>
-                <div class="hive-status">
-                    <span class="dot green"></span>
-                    <span class="dot green"></span>
-                    <span class="dot green"></span>
-                    <span class="dot green"></span>
-                    <span class="dot green"></span>
-                    <span class="dot green"></span>
-                </div>
-            </div>
-            <div class="trailer">
-                <span>Trailer 2 (XYZ789)</span>
-                <div class="hive-status">
-                    <span class="dot green"></span>
-                    <span class="dot yellow"></span>
-                    <span class="dot green"></span>
-                    <span class="dot green"></span>
-                    <span class="dot green"></span>
-                    <span class="dot green"></span>
-                </div>
+    <a href="#" class="trailer">
+        <span>Trailer 1 (ABC123)</span>
+        <div class="hive-status">
+            <span class="dot green"></span>
+            <span class="dot green"></span>
+            <span class="dot green"></span>
+            <span class="dot green"></span>
+            <span class="dot green"></span>
+            <span class="dot green"></span>
+        </div>
+    </a>
+    <a href="#" class="trailer">
+        <span>Trailer 2 (XYZ789)</span>
+        <div class="hive-status">
+            <span class="dot green"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="dot green"></span>
+            <span class="dot green"></span>
+            <span class="dot green"></span>
+        </div>
+    </a>
+    <!-- Add more trailers as needed -->
+</div>
+
             </div>
             <!-- Add more trailers as needed -->
         </div>
