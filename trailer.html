@@ -85,7 +85,6 @@
       gap:18px;
     }
 
-    /* Hive card now an <a> */
     .hive{
       display:block;
       background:var(--panelHover);
@@ -110,13 +109,22 @@
 
     .hive-title{
       font-weight:700;
-      margin-bottom:6px;
+      margin-bottom:8px;
     }
 
-    .hive-label{
-      font-size:.85em;
-      opacity:.8;
+    /* Health dot */
+    .hive-dot{
+      width:14px;
+      height:14px;
+      border-radius:50%;
+      display:inline-block;
+      border:1px solid rgba(255,255,255,.18);
+      margin-top:6px;
     }
+
+    .green{ background:var(--green); }
+    .yellow{ background:var(--yellow); }
+    .red{ background:var(--red); }
 
     .robot-column{
       background:var(--panelDark);
@@ -205,24 +213,24 @@
         name: "Trailer 1",
         code: "ABC123XYZ987",
         hives: [
-          {hive:1, side:"left"},
-          {hive:2, side:"right"},
-          {hive:3, side:"left"},
-          {hive:4, side:"right"},
-          {hive:5, side:"left"},
-          {hive:6, side:"right"}
+          {hive:1, side:"left",  health:"green"},
+          {hive:2, side:"right", health:"green"},
+          {hive:3, side:"left",  health:"yellow"},
+          {hive:4, side:"right", health:"green"},
+          {hive:5, side:"left",  health:"red"},
+          {hive:6, side:"right", health:"green"}
         ]
       },
       "TRLR-02": {
         name: "Trailer 2",
         code: "K9Q4M2Z8T1XR",
         hives: [
-          {hive:1, side:"left"},
-          {hive:2, side:"right"},
-          {hive:3, side:"left"},
-          {hive:4, side:"right"},
-          {hive:5, side:"left"},
-          {hive:6, side:"right"}
+          {hive:1, side:"left",  health:"green"},
+          {hive:2, side:"right", health:"green"},
+          {hive:3, side:"left",  health:"green"},
+          {hive:4, side:"right", health:"yellow"},
+          {hive:5, side:"left",  health:"green"},
+          {hive:6, side:"right", health:"green"}
         ]
       }
     };
@@ -237,43 +245,48 @@
       const left = document.getElementById("leftHives");
       const right = document.getElementById("rightHives");
 
-      // Clickable hive cards -> hive.html
       trailer.hives.forEach(h => {
         const link = document.createElement("a");
         link.href = `hive.html?trailer=${id}&hive=${h.hive}`;
         link.className = "hive";
         link.innerHTML = `
           <div class="hive-title">Hive ${h.hive}</div>
-          <div class="hive-label">18 frames</div>
+          <span class="hive-dot ${h.health}" title="Health: ${h.health.toUpperCase()}"></span>
         `;
         (h.side === "left" ? left : right).appendChild(link);
       });
 
-      // Robot track rows (54 = 3 blocks of 18, representing left hives 1/3/5)
       const track = document.getElementById("robotTrack");
       for (let hiveIndex = 0; hiveIndex < 3; hiveIndex++) {
-        const hiveLeft = trailer.hives[hiveIndex * 2]; // 1,3,5
+        const hiveLeft = trailer.hives[hiveIndex * 2];
         for (let frame = 1; frame <= 18; frame++) {
           const row = document.createElement("div");
           row.className = "robot-row";
-          row.dataset.location = `H${String(hiveLeft.hive).padStart(2,"0")}-F${String(frame).padStart(2,"0")}`;
+          row.dataset.location =
+            `H${String(hiveLeft.hive).padStart(2,"0")}-F${String(frame).padStart(2,"0")}`;
           track.appendChild(row);
         }
       }
 
-      // Demo highlight
       const activeHive = 6;
       const activeFrame = 14;
 
-      const rowBlock = Math.floor((activeHive - 1) / 2); // 0..2 (pair blocks: 1/2, 3/4, 5/6)
+      const rowBlock = Math.floor((activeHive - 1) / 2);
       const index = rowBlock * 18 + (activeFrame - 1);
       const activeRow = document.querySelectorAll(".robot-row")[index];
 
-      activeRow.classList.add("active", activeHive % 2 === 0 ? "arrow-right" : "arrow-left");
-      activeRow.dataset.location = `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
+      activeRow.classList.add(
+        "active",
+        activeHive % 2 === 0 ? "arrow-right" : "arrow-left"
+      );
+
+      activeRow.dataset.location =
+        `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
+
     } else {
       document.getElementById("trailerTitle").textContent = "Trailer not found";
-      document.getElementById("trailerCode").textContent = "Check your link (id=TRLR-01, TRLR-02).";
+      document.getElementById("trailerCode").textContent =
+        "Check your link (id=TRLR-01, TRLR-02).";
     }
   </script>
 </body>
