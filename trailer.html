@@ -76,9 +76,15 @@
 
     .hives{
       display:grid;
-      grid-template-columns: 1fr 160px 1fr;
+      grid-template-columns: 1fr 0.65fr 1fr;
       gap:18px;
-      align-items:start;
+      align-items:stretch;
+    }
+
+    @media (max-width: 800px){
+      .hives{
+        grid-template-columns: 1.2fr 0.45fr 1.2fr;
+      }
     }
 
     .hive-column{
@@ -98,6 +104,7 @@
       color:inherit;
       border:1px solid transparent;
       transition:background-color .2s, border-color .2s, transform .08s;
+      min-width:190px;
     }
 
     .hive:hover{
@@ -112,6 +119,16 @@
     .hive-title{
       font-weight:700;
       margin-bottom:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+
+    .hive-queen{
+      color:var(--yellow);
+      font-size:1em;
+      line-height:1;
     }
 
     .hive-dot{
@@ -127,133 +144,81 @@
     .yellow{background:var(--yellow)}
     .red{background:var(--red)}
 
-    /* Center column container */
-    .center-col{
-      display:flex;
-      flex-direction:column;
-      gap:12px;
-    }
-
-    /* Inspection Bay card */
-    .inspection-bay{
-      background:var(--panelDark);
-      border:1px solid var(--border);
-      border-radius:12px;
-      padding:12px 10px;
-      text-align:center;
-    }
-
-    .inspection-title{
-      font-weight:700;
-      letter-spacing:.4px;
-      margin-bottom:6px;
-      color:var(--copper);
-    }
-
-    .inspection-location{
-      font-size:.95em;
-      font-weight:700;
-      letter-spacing:.6px;
-      margin-bottom:8px;
-    }
-
-    .inspection-meta{
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      gap:8px;
-      opacity:.9;
-      font-size:.85em;
-    }
-
-    .chip{
-      padding:3px 8px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.14);
-      background:rgba(255,255,255,.04);
-    }
-
-    .chip.brood{ border-color:rgba(217,160,102,.65); }
-    .chip.honey{ border-color:rgba(184,115,51,.65); }
-    .chip.partial{ border-color:rgba(217,160,102,.45); }
-    .chip.empty{ border-color:rgba(255,255,255,.10); }
-
-    .status-dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      display:inline-block;
-      border:1px solid rgba(255,255,255,.12);
-    }
-    .ok{ background:var(--ok); }
-    .warn{ background:var(--warn); }
-    .danger{ background:var(--danger); }
-
-    .queen-mini{
-      width:16px;
-      height:auto;
-      opacity:.95;
-      transform:translateY(1px);
-    }
-
     /* Robot track */
     .robot-column{
       background:var(--panelDark);
       border-radius:12px;
-      padding:8px;
-      display:grid;
-      grid-template-rows: repeat(54, 1fr);
-      gap:2px;
+      padding:14px 10px;
+      display:flex;
+      align-items:stretch;
+      justify-content:center;
+      border:1px solid var(--border);
+      min-height:400px;
     }
 
-    .robot-row{
-      height:6px;
-      background:transparent;
-      border-radius:3px;
+    .frame-card{
+      --frame-accent: var(--copper);
       position:relative;
-    }
-
-    .robot-row.active{
-      background:var(--copper);
-    }
-
-    .robot-row.active::before{
-      content: attr(data-location);
-      position:absolute;
-      left:50%;
-      transform:translateX(-50%);
-      top:-20px;
-      font-size:13px;
+      flex:1;
+      border-radius:10px;
+      border:2px solid rgba(0,0,0,.18);
+      background:var(--frame-accent);
+      color:#0b0b0b;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
       font-weight:700;
       letter-spacing:0.6px;
-      color:var(--copper);
-      white-space:nowrap;
+      text-transform:uppercase;
+      cursor:pointer;
+      min-height:100%;
     }
 
-    .robot-row.arrow-left::after{
+    .frame-card:focus-visible{
+      outline:2px solid var(--copperLight);
+      outline-offset:2px;
+    }
+
+    .frame-label{
+      font-size:13px;
+      color:rgba(0,0,0,0.7);
+      background:rgba(255,255,255,0.8);
+      padding:6px 12px;
+      border-radius:999px;
+    }
+
+    .frame-name{
+      font-size:20px;
+      color:#0b0b0b;
+    }
+
+    .frame-type{
+      font-size:14px;
+      opacity:0.8;
+    }
+
+    .frame-card.arrow-left::after,
+    .frame-card.arrow-right::after{
       content:"";
       position:absolute;
-      left:-16px;
       top:50%;
       transform:translateY(-50%);
       width:0;
       height:0;
-      border-top:7px solid transparent;
-      border-bottom:7px solid transparent;
-      border-right:12px solid var(--copper);
+      border-top:14px solid transparent;
+      border-bottom:14px solid transparent;
     }
 
-    .robot-row.arrow-right::after{
-      content:"";
-      position:absolute;
-      right:-16px;
-      top:50%;
-      transform:translateY(-50%);
-      width:0;
-      height:0;
-      border-top:7px solid transparent;
-      border-bottom:7px solid transparent;
-      border-left:12px solid var(--copper);
+    .frame-card.arrow-left::after{
+      left:-18px;
+      border-right:18px solid var(--frame-accent);
+    }
+
+    .frame-card.arrow-right::after{
+      right:-18px;
+      border-left:18px solid var(--frame-accent);
     }
   </style>
 </head>
@@ -273,14 +238,7 @@
       <div class="hives">
         <div class="hive-column" id="leftHives"></div>
 
-        <div class="center-col">
-          <div class="inspection-bay" id="inspectionBay">
-            <div class="inspection-title">Inspection Bay</div>
-            <div class="inspection-location" id="inspectLoc">—</div>
-            <div class="inspection-meta" id="inspectMeta" style="display:none;"></div>
-          </div>
-          <div class="robot-column" id="robotTrack"></div>
-        </div>
+        <div class="robot-column" id="robotTrack"></div>
 
         <div class="hive-column" id="rightHives"></div>
       </div>
@@ -299,15 +257,25 @@
     const right = document.getElementById("rightHives");
     const track = document.getElementById("robotTrack");
 
-    const queenIconUrl =
-      "https://statics.myclickfunnels.com/workspace/JngmDj/image/19676981/file/aa7121acd9a1674ff6de5431c916fb96.png";
+    function hasRecentQueenEvidence(hive){
+      if(!hive) return false;
+      const stamp = hive.lastQueenSeen || hive.lastQueenEvidence || hive.queenSeenAt;
+      if(!stamp) return false;
+      let ts = typeof stamp === "number" ? stamp : Date.parse(stamp);
+      if (typeof stamp === "number" && stamp < 1e12) ts = stamp * 1000; // allow seconds or ms
+      if(!Number.isFinite(ts)) return false;
+      const now = Date.now();
+      const diffHours = (now - ts) / (1000 * 60 * 60);
+      return diffHours <= 48;
+    }
 
-    function hiveCard(trailerId, hiveNum, health){
+    function hiveCard(trailerId, hiveNum, health, hiveData){
       const link = document.createElement("a");
       link.href = `hive.html?trailer=${trailerId}&hive=${hiveNum}`;
       link.className = "hive";
+      const queenIcon = hasRecentQueenEvidence(hiveData) ? '<span class="hive-queen" title="Queen-right in last 48h">👑</span>' : "";
       link.innerHTML = `
-        <div class="hive-title">Hive ${hiveNum}</div>
+        <div class="hive-title">${queenIcon}Hive ${hiveNum}</div>
         <span class="hive-dot ${health || "green"}" title="Health: ${(health||"green").toUpperCase()}"></span>
       `;
       return link;
@@ -325,58 +293,43 @@
       (trailer.hives || []).forEach(h => { byHive[h.hive] = h; });
 
       // NEW layout: left column = 1,2,3 ; right column = 4,5,6
-      [1,2,3].forEach(n => left.appendChild(hiveCard(id, n, byHive[n]?.health)));
-      [4,5,6].forEach(n => right.appendChild(hiveCard(id, n, byHive[n]?.health)));
+      [1,2,3].forEach(n => left.appendChild(hiveCard(id, n, byHive[n]?.health, byHive[n])));
+      [4,5,6].forEach(n => right.appendChild(hiveCard(id, n, byHive[n]?.health, byHive[n])));
 
-      // Build robot track rows as 3 blocks of 18 (pairs 1/2, 3/4, 5/6)
-      // We label rows by the LEFT hive in each pair: 1,3,5 for the block label,
-      // but the ACTIVE highlight uses activeHive/activeFrame and arrow points left/right based on odd/even.
-      for (let block = 0; block < 3; block++) {
-        const leftHiveInPair = (block * 2) + 1; // 1,3,5
-        for (let frame = 1; frame <= 18; frame++) {
-          const row = document.createElement("div");
-          row.className = "robot-row";
-          row.dataset.location = `H${String(leftHiveInPair).padStart(2,"0")}-F${String(frame).padStart(2,"0")}`;
-          track.appendChild(row);
-        }
-      }
+      const columns = {
+        left: [1, 2, 3],
+        right: [4, 5, 6]
+      };
 
       // Active inspection from JSON
-      const activeHive = trailer.activeInspection?.hive ?? 6;
-      const activeFrame = trailer.activeInspection?.frame ?? 14;
+      const activeHive = Number(trailer.activeInspection?.hive ?? 6);
+      const activeFrame = Number(trailer.activeInspection?.frame ?? 14);
 
-      // Highlight the corresponding row
-      const rowBlock = Math.floor((activeHive - 1) / 2); // 0..2
-      const index = rowBlock * 18 + (activeFrame - 1);
-      const rows = document.querySelectorAll(".robot-row");
-      const activeRow = rows[index];
+      const locKey = `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
+      const side = columns.left.includes(activeHive) ? "left" : "right";
+      const frameData = trailer.frames?.[activeHive]?.[activeFrame - 1];
+      const issueColor = {
+        ok: "var(--green)",
+        warn: "var(--yellow)",
+        danger: "var(--danger)"
+      }[frameData?.issue] || "var(--copper)";
+      const frameType = (frameData?.type || "Frame").toUpperCase();
 
-      if (activeRow) {
-        activeRow.classList.add("active", activeHive % 2 === 0 ? "arrow-right" : "arrow-left");
-        activeRow.dataset.location =
-          `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
-      }
+      const frameCard = document.createElement("button");
+      frameCard.type = "button";
+      frameCard.className = `frame-card ${side === "right" ? "arrow-right" : "arrow-left"}`;
+      frameCard.style.setProperty("--frame-accent", issueColor);
+      frameCard.style.background = issueColor;
+      frameCard.innerHTML = `
+        <div class="frame-label">${locKey}</div>
+        <div class="frame-name">Frame ${activeFrame}</div>
+        <div class="frame-type">${frameType}</div>
+      `;
+      frameCard.addEventListener("click", () => {
+        window.location.href = `frame.html?trailer=${id}&hive=${activeHive}&frame=${activeFrame}`;
+      });
 
-      // Render Inspection Bay (center) using JSON + frame data
-      const locText = `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
-      document.getElementById("inspectLoc").textContent = locText;
-
-      const framesForHive = trailer.frames?.[String(activeHive)] || [];
-      const frameObj = framesForHive[activeFrame - 1];
-
-      if (frameObj) {
-        const meta = document.getElementById("inspectMeta");
-        meta.style.display = "flex";
-
-        const type = (frameObj.type || "empty");
-        const issue = (frameObj.issue || "ok");
-
-        meta.innerHTML = `
-          <span class="chip ${type}">${type.toUpperCase()}</span>
-          <span class="status-dot ${issue}" title="${issue.toUpperCase()}"></span>
-          ${frameObj.queen ? `<img class="queen-mini" src="${queenIconUrl}" alt="Queen">` : ""}
-        `;
-      }
+      track.replaceChildren(frameCard);
     }).catch(err => {
       console.error(err);
       document.getElementById("trailerTitle").textContent = "Trailer not found";
