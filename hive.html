@@ -11,7 +11,6 @@
     :root{
       --bg:#121212;
       --panel:#1e1e1e;
-      --panelDark:#161616;
       --panelHover:#2a2a2a;
       --text:#f4f4f4;
       --border:#ffffff33;
@@ -39,6 +38,7 @@
     header img{
       width:50%;
       max-width:260px;
+      height:auto;
     }
 
     main{
@@ -93,11 +93,7 @@
     }
 
     .frame.partial{
-      background:linear-gradient(
-        to right,
-        var(--copperLight),
-        #2a2a2a
-      );
+      background:linear-gradient(to right, var(--copperLight), #2a2a2a);
       border-color:var(--copperLight);
     }
 
@@ -132,11 +128,12 @@
     .warn{ background:var(--warn); }
     .danger{ background:var(--danger); }
 
-    .queen{
+    .queen-icon{
       position:absolute;
       right:34px;
-      font-size:14px;
-      color:#ffd700;
+      width:14px;
+      height:auto;
+      opacity:0.85;
     }
   </style>
 </head>
@@ -164,10 +161,9 @@
     document.getElementById("hiveSubtitle").textContent =
       `Trailer ${trailerId?.replace("TRLR-","")} · 18 frames`;
 
-    document.getElementById("backLink").href =
-      `trailer.html?id=${trailerId}`;
+    document.getElementById("backLink").href = `trailer.html?id=${trailerId}`;
 
-    // Mock per-frame data (can be replaced by live API later)
+    // Mock per-frame data (swap this later for live API data)
     const frames = [
       {type:"empty"},
       {type:"partial"},
@@ -189,6 +185,9 @@
       {type:"brood"}
     ];
 
+    const queenIconUrl =
+      "https://statics.myclickfunnels.com/workspace/JngmDj/image/19676981/file/aa7121acd9a1674ff6de5431c916fb96.png";
+
     const grid = document.getElementById("frameGrid");
 
     frames.forEach((f, i) => {
@@ -198,7 +197,7 @@
 
       row.innerHTML = `
         <span class="frame-number">Frame ${i + 1}</span>
-        ${f.queen ? '<span class="queen">👑</span>' : ''}
+        ${f.queen ? `<img class="queen-icon" src="${queenIconUrl}" alt="Queen">` : ""}
         <span class="status-dot ${f.issue || "ok"}"></span>
       `;
 
