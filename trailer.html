@@ -76,61 +76,31 @@
 
     .hives{
       display:grid;
-      grid-template-columns: minmax(200px, 1fr) minmax(150px, 0.75fr) minmax(200px, 1fr);
+      grid-template-columns: 1fr 110px 1fr;
       gap:18px;
-      align-items:stretch;
-    }
-
-    @media (max-width: 800px){
-      .hives{
-        grid-template-columns: minmax(210px, 1fr) minmax(130px, 0.6fr) minmax(210px, 1fr);
-      }
+      align-items:start;
     }
 
     .hive-column{
       display:flex;
       flex-direction:column;
       gap:18px;
-      min-width:200px;
     }
 
     .hive{
-      display:block;
       background:var(--panelHover);
       border-radius:12px;
       padding:18px;
       text-align:center;
       min-height:120px;
-      text-decoration:none;
-      color:inherit;
-      border:1px solid transparent;
-      transition:background-color .2s, border-color .2s, transform .08s;
-      min-width:200px;
-    }
-
-    .hive:hover{
-      background:#303030;
-      border-color:rgba(184,115,51,.55);
-    }
-
-    .hive:active{
-      transform:translateY(1px);
     }
 
     .hive-title{
       font-weight:700;
       margin-bottom:8px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
     }
 
-    .hive-queen{
-      color:var(--yellow);
-      font-size:1em;
-      line-height:1;
-    }
+    .hive-queen{ color:var(--yellow); }
 
     .hive-dot{
       width:14px;
@@ -145,81 +115,62 @@
     .yellow{background:var(--yellow)}
     .red{background:var(--red)}
 
-    /* Robot track */
     .robot-column{
       background:var(--panelDark);
       border-radius:12px;
-      padding:14px 10px;
-      display:flex;
-      align-items:stretch;
-      justify-content:center;
-      border:1px solid var(--border);
-      min-height:400px;
+      padding:8px;
+      display:grid;
+      grid-template-rows: repeat(54, 1fr);
+      gap:2px;
+      position:relative;
     }
 
-    .frame-card{
-      --frame-accent: var(--copper);
+    .robot-row{
+      height:6px;
+      background:transparent;
+      border-radius:3px;
       position:relative;
-      flex:1;
-      border-radius:10px;
-      border:2px solid rgba(0,0,0,.18);
-      background:var(--frame-accent);
-      color:#0b0b0b;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      align-items:center;
-      gap:10px;
+    }
+
+    .robot-row.active{
+      background:var(--copper);
+    }
+
+    .robot-row.active::before{
+      content: attr(data-frame);
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:-20px;
+      font-size:13px;
       font-weight:700;
       letter-spacing:0.6px;
-      text-transform:uppercase;
-      cursor:pointer;
-      min-height:100%;
+      color:var(--copper);
+      white-space:nowrap;
     }
 
-    .frame-card:focus-visible{
-      outline:2px solid var(--copperLight);
-      outline-offset:2px;
-    }
-
-    .frame-label{
-      font-size:13px;
-      color:rgba(0,0,0,0.7);
-      background:rgba(255,255,255,0.8);
-      padding:6px 12px;
-      border-radius:999px;
-    }
-
-    .frame-name{
-      font-size:20px;
-      color:#0b0b0b;
-    }
-
-    .frame-type{
-      font-size:14px;
-      opacity:0.8;
-    }
-
-    .frame-card.arrow-left::after,
-    .frame-card.arrow-right::after{
+    .robot-row.arrow-left::after{
       content:"";
       position:absolute;
-      top:50%;
-      transform:translateY(-50%);
+      left:-14px;
+      top:-2px;
       width:0;
       height:0;
-      border-top:14px solid transparent;
-      border-bottom:14px solid transparent;
+      border-top:6px solid transparent;
+      border-bottom:6px solid transparent;
+      border-right:10px solid var(--copper);
     }
 
-    .frame-card.arrow-left::after{
-      left:-18px;
-      border-right:18px solid var(--frame-accent);
-    }
-
-    .frame-card.arrow-right::after{
-      right:-18px;
-      border-left:18px solid var(--frame-accent);
+    .robot-row.arrow-right::after{
+      content:"";
+      position:absolute;
+      right:-14px;
+      top:-2px;
+      width:0;
+      height:0;
+      border-top:6px solid transparent;
+      border-bottom:6px solid transparent;
+      border-left:10px solid var(--copper);
     }
   </style>
 </head>
@@ -271,15 +222,14 @@
     }
 
     function hiveCard(trailerId, hiveNum, health, hiveData){
-      const link = document.createElement("a");
-      link.href = `hive.html?trailer=${trailerId}&hive=${hiveNum}`;
-      link.className = "hive";
+      const div = document.createElement("div");
+      div.className = "hive";
       const queenIcon = hasRecentQueenEvidence(hiveData) ? '<span class="hive-queen" title="Queen-right in last 48h">👑</span>' : "";
-      link.innerHTML = `
+      div.innerHTML = `
         <div class="hive-title">${queenIcon}Hive ${hiveNum}</div>
         <span class="hive-dot ${health || "green"}" title="Health: ${(health||"green").toUpperCase()}"></span>
       `;
-      return link;
+      return div;
     }
 
     loadState().then(state => {
@@ -289,66 +239,43 @@
       document.getElementById("trailerTitle").textContent = trailer.name;
       document.getElementById("trailerCode").textContent = "Registration: " + trailer.code;
 
-      // Build a quick lookup by hive number and side-aware column lists
       const byHive = {};
-      const leftHives = [];
-      const rightHives = [];
-
       (trailer.hives || []).forEach(h => {
         byHive[h.hive] = h;
-        const side = (h.side || "left").toLowerCase();
-        if (side === "right") {
-          rightHives.push(h.hive);
-        } else {
-          leftHives.push(h.hive);
-        }
       });
 
-      // Ensure every hive renders even if the JSON omits side info
-      for (let n = 1; n <= 6; n++) {
-        if (!byHive[n]) byHive[n] = { hive: n };
-        if (!leftHives.includes(n) && !rightHives.includes(n)) {
-          (n <= 3 ? leftHives : rightHives).push(n);
-        }
-      }
+      // Fixed stacking: 1,2,3 left and 4,5,6 right
+      [1,2,3].forEach(n => {
+        const hiveData = byHive[n] || { hive:n };
+        left.appendChild(hiveCard(id, n, hiveData.health, hiveData));
+      });
+      [4,5,6].forEach(n => {
+        const hiveData = byHive[n] || { hive:n };
+        right.appendChild(hiveCard(id, n, hiveData.health, hiveData));
+      });
 
-      leftHives.sort((a, b) => a - b).forEach(n => left.appendChild(hiveCard(id, n, byHive[n]?.health, byHive[n])));
-      rightHives.sort((a, b) => a - b).forEach(n => right.appendChild(hiveCard(id, n, byHive[n]?.health, byHive[n])));
-
-      const columns = {
-        left: leftHives,
-        right: rightHives
-      };
-
-      // Active inspection from JSON
-      const activeHive = Number(trailer.activeInspection?.hive ?? 6);
-      const activeFrame = Number(trailer.activeInspection?.frame ?? 14);
-
-      const locKey = `H${String(activeHive).padStart(2,"0")}-F${String(activeFrame).padStart(2,"0")}`;
-      const side = columns.left.includes(activeHive) ? "left" : "right";
+      const activeHive = Number(trailer.activeInspection?.hive ?? 1);
+      const activeFrame = Number(trailer.activeInspection?.frame ?? 1);
+      const side = activeHive <= 3 ? "left" : "right";
       const frameData = trailer.frames?.[activeHive]?.[activeFrame - 1];
       const issueColor = {
         ok: "var(--green)",
         warn: "var(--yellow)",
         danger: "var(--danger)"
       }[frameData?.issue] || "var(--copper)";
-      const frameType = (frameData?.type || "Frame").toUpperCase();
 
-      const frameCard = document.createElement("button");
-      frameCard.type = "button";
-      frameCard.className = `frame-card ${side === "right" ? "arrow-right" : "arrow-left"}`;
-      frameCard.style.setProperty("--frame-accent", issueColor);
-      frameCard.style.background = issueColor;
-      frameCard.innerHTML = `
-        <div class="frame-label">${locKey}</div>
-        <div class="frame-name">Frame ${activeFrame}</div>
-        <div class="frame-type">${frameType}</div>
-      `;
-      frameCard.addEventListener("click", () => {
-        window.location.href = `frame.html?trailer=${id}&hive=${activeHive}&frame=${activeFrame}`;
-      });
-
-      track.replaceChildren(frameCard);
+      // Build a minimalist inspection track
+      for(let i=0;i<54;i++){
+        const row=document.createElement("div");
+        row.className="robot-row";
+        row.dataset.frame = i === (activeFrame-1) ? `Hive ${activeHive} • Frame ${activeFrame}` : "";
+        if(i === (activeFrame-1)){
+          row.classList.add("active", side === "right" ? "arrow-right" : "arrow-left");
+          row.style.background = issueColor;
+          row.style.setProperty("--copper", issueColor);
+        }
+        track.appendChild(row);
+      }
     }).catch(err => {
       console.error(err);
       document.getElementById("trailerTitle").textContent = "Trailer not found";
