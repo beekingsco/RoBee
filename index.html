@@ -14,7 +14,7 @@
       --panelHover: #2a2a2a;
       --text: #f4f4f4;
       --border: #ffffff33;
-      --copper: #B87333; /* copper accent */
+      --copper: #B87333;
     }
 
     body {
@@ -30,14 +30,14 @@
       background-color: var(--panel);
       padding: 12px 16px;
       text-align: center;
-      border-bottom: 2px solid rgba(184, 115, 51, 0.7); /* light copper line */
+      border-bottom: 2px solid rgba(184, 115, 51, 0.7);
     }
 
     header img {
       display: inline-block;
       max-height: 80px;
-      width: 50%;           /* half the width */
-      max-width: 260px;     /* keeps it from getting huge on desktop */
+      width: 50%;
+      max-width: 260px;
       height: auto;
     }
 
@@ -70,7 +70,7 @@
 
     .trailer:hover {
       background-color: var(--panelHover);
-      border-color: rgba(184, 115, 51, 0.55); /* copper-y hover hint */
+      border-color: rgba(184, 115, 51, 0.55);
     }
 
     .trailer:active {
@@ -101,7 +101,6 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      flex-wrap: nowrap;
       gap: 6px;
       min-width: 120px;
     }
@@ -121,48 +120,56 @@
 </head>
 
 <body>
-  <header>
-    <img
-      src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png"
-      alt="RoBee Logo"
-    />
-  </header>
+<header>
+  <img
+    src="https://statics.myclickfunnels.com/workspace/JngmDj/image/19668276/file/0bbd40adb40782341058e31bb4555db2.png"
+    alt="RoBee Logo"
+  />
+</header>
 
-  <main>
-    <h1>Welcome to RoBee</h1>
-    <p>This is your app interface. We'll add more here soon!</p>
+<main>
+  <h1>Welcome to RoBee</h1>
+  <p>This is your app interface. We'll add more here soon!</p>
 
-    <div class="trailer-list">
-      <a href="trailer.html?id=TRLR-01" class="trailer">
-        <div class="trailer-info">
-          <span class="trailer-name">Trailer 1</span>
-          <span class="trailer-code">ABC123XYZ987</span>
-        </div>
-        <div class="hive-status">
-          <span class="dot green"></span>
-          <span class="dot green"></span>
-          <span class="dot green"></span>
-          <span class="dot green"></span>
-          <span class="dot green"></span>
-          <span class="dot green"></span>
-        </div>
-      </a>
+  <div class="trailer-list" id="trailerList"></div>
+</main>
 
-      <a href="trailer.html?id=TRLR-02" class="trailer">
-        <div class="trailer-info">
-          <span class="trailer-name">Trailer 2</span>
-          <span class="trailer-code">K9Q4M2Z8T1XR</span>
-        </div>
-        <div class="hive-status">
-          <span class="dot green"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-          <span class="dot green"></span>
-          <span class="dot green"></span>
-          <span class="dot green"></span>
-        </div>
-      </a>
-    </div>
-  </main>
+<script>
+async function loadState() {
+  const res = await fetch('/data.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('Failed to load data.json');
+  return res.json();
+}
+
+loadState().then(state => {
+  const list = document.getElementById('trailerList');
+
+  Object.entries(state.trailers).forEach(([id, trailer]) => {
+    const a = document.createElement('a');
+    a.className = 'trailer';
+    a.href = `trailer.html?id=${id}`;
+
+    const dots = trailer.hives
+      .map(h => `<span class="dot ${h.health}" title="Hive ${h.hive}"></span>`)
+      .join('');
+
+    a.innerHTML = `
+      <div class="trailer-info">
+        <span class="trailer-name">${trailer.name}</span>
+        <span class="trailer-code">${trailer.code}</span>
+      </div>
+      <div class="hive-status">
+        ${dots}
+      </div>
+    `;
+
+    list.appendChild(a);
+  });
+}).catch(err => {
+  console.error(err);
+  document.getElementById('trailerList').innerHTML =
+    '<p style="opacity:.7">Unable to load trailers.</p>';
+});
+</script>
 </body>
 </html>
