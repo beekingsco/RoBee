@@ -1,11 +1,11 @@
 from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
 
-app = FastAPI(title="RoBee Gemini Edge API")
+app = FastAPI()
 
-# Serve the dashboard
-app.mount("/", StaticFiles(directory="apps/dashboard", html=True), name="dashboard")
+@app.get("/")
+def root():
+    return {"message": "RoBee Gemini dashboard"}
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "device": "gemini"}
+    return {"status": "ok"}
